@@ -4,6 +4,10 @@
 
 Detect the runaway. Let the kernel contain it. Prove the deadline held.
 
+[![ThreadWarden dashboard: deadline timeline of a warden run beside the robot replay, where the uncontained robot has rolled past the stop line and the warden robot has stopped before it](docs/images/dashboard.png)](https://shogunace.github.io/threadwarden/)
+
+*The live dashboard, replaying recorded runs at t = 6.5 s. Virtualized target, simulated robot. The warden run's 3 missed releases fall in the 30 ms between the bug and containment, so at this scale they sit behind the two markers at 3 s.*
+
 - Live dashboard: https://shogunace.github.io/threadwarden/
 - Demo video: (link added at submission)
 - Codelab: [docs/codelab.md](docs/codelab.md)
