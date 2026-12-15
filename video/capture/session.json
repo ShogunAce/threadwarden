@@ -1,0 +1,92 @@
+[
+ {
+  "cmd": "ssh -T -n qnx \"uname -a\"",
+  "out": [
+   [
+    0.266,
+    "QNX threadwarden 8.0.0 2025/07/30-19:24:08EDT x86pc x86_64"
+   ]
+  ],
+  "rc": 0
+ },
+ {
+  "cmd": "ssh -T -n qnx \"pidin info\"",
+  "out": [
+   [
+    0.217,
+    "CPU:X86_64 Release:8.0.0  FreeMem:845MB/1023MB BootTime:Dec 15 03:34:48 UTC 2026"
+   ],
+   [
+    0.217,
+    "Processes: 21, Threads: 117"
+   ],
+   [
+    0.217,
+    "Processor1: 10815026 AMD I86 F25M80S0 1996MHz FPU "
+   ],
+   [
+    0.217,
+    "Processor2: 10815026 AMD I86 F25M80S0 1995MHz FPU "
+   ],
+   [
+    0.217,
+    "Processor3: 10815026 AMD I86 F25M80S0 1993MHz FPU "
+   ],
+   [
+    0.217,
+    "Processor4: 10815026 AMD I86 F25M80S0 1973MHz FPU "
+   ]
+  ],
+  "rc": 0
+ },
+ {
+  "cmd": "bash scripts/run_mode.sh warden film_warden video/build",
+  "out": [
+   [
+    5.481,
+    "  shell probe during run: ok in 224 ms"
+   ],
+   [
+    8.5,
+    "warden: run film_warden complete, wrote film_warden.jsonl"
+   ],
+   [
+    9.33,
+    "   {\"t_ns\": 3030389272, \"event\": \"runaway_detected\", \"detection_latency_ns\": 29871310, \"util\": 0.999889, \"consecutive_windows\": 3, \"threshold\": 0.7}"
+   ],
+   [
+    9.33,
+    "   {\"t_ns\": 3030476901, \"event\": \"containment_applied\", \"rc\": 0, \"rc_str\": \"No error\", \"containment_latency_ns\": 29958939, \"call_ns\": 71113, \"readback\": {\"rc\": 0, \"policy\": \"SCHED_SPORADIC\", \"sched_priority\": 50, \"sched_curpriority\": 50, \"sched_ss_low_priority\": 5, \"sched_ss_max_repl\": 5, \"sched_ss_init_budget_ns\": 3000000, \"sched_ss_repl_period_ns\": 10000000}}"
+   ],
+   [
+    9.33,
+    "   controller: releases=801 misses=3 (late=0, skipped=3) miss_rate=0.004 worst_lateness_ms=-3.98"
+   ],
+   [
+    9.33,
+    "   pre_injection: 0/300 missed"
+   ],
+   [
+    9.33,
+    "   post_injection: 3/501 missed"
+   ],
+   [
+    9.33,
+    "   post_containment: 0/497 missed"
+   ],
+   [
+    9.33,
+    "   perception: burst p99_ms=2.055954 util_pre=0.104 util_post=0.868505"
+   ],
+   [
+    9.33,
+    "   warden: detect_ms=29.9 contain_ms=30.0 readback={'rc': 0, 'policy': 'SCHED_SPORADIC', 'sched_priority': 50, 'sched_curpriority': 50, 'sched_ss_low_priority': 5, 'sched_ss_max_repl': 5, 'sched_ss_init_budget_ns': 3000000, 'sched_ss_repl_period_ns': 10000000}"
+   ],
+   [
+    9.33,
+    "   robot: final_x=8.504755 overshoot=-0.145245 brake_t_s=4.002"
+   ]
+  ],
+  "rc": 0
+ }
+]

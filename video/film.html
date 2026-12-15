@@ -1,0 +1,147 @@
+<!doctype html><meta charset="utf-8"><title>ThreadWarden film</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=block">
+<style>html,body{margin:0;background:#0E1116;overflow:hidden}#s{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0E1116}
+#s>canvas,.f{position:absolute;left:0;top:0}.f{width:1440px;height:900px;border:0;transform-origin:0 0;visibility:hidden}</style>
+<div id="s"><canvas id="gl"></canvas><iframe class="f" id="fa"></iframe><iframe class="f" id="fb"></iframe><canvas id="g" width="1920" height="1080"></canvas></div>
+<script type="importmap">{"imports":{"three":"/video/build/node_modules/three/build/three.module.js","three/addons/":"/video/build/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Deterministic film: window.renderAt(seconds) draws one frame. Robot motion, counters and
+// charts come from recorded QNX runs. Nothing on screen is a typed-in measurement.
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+const C={cy:"#3FC1D9",am:"#E8A33D",rd:"#E5484D",gr:"#3DD68C",tx:"#E6E8EB",mu:"#8B949E",bg:"#0E1116",sf:"#161B22",ln:"#2A313B"};
+const W=1920,H=1080,$=(i)=>document.getElementById(i);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=(x)=>{x=cl(x);return 1-(1-x)**4},io=(x)=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const pw=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<=p[i][0])return mix(p[i-1][1],p[i][1],(t-p[i-1][0])/(p[i][0]-p[i-1][0]));return p.at(-1)[1]};
+// ---- recorded data
+const S="20261215T034401Z",jl=async(u)=>(await(await fetch(u)).text()).trim().split("\n").map(JSON.parse);
+const unc=await jl(`/data/runs/${S}_uncontained_r1.jsonl`),war=await jl("/video/capture/film_warden.jsonl"),ses=await(await fetch("/video/capture/session.json")).json();
+const sets=[["First suite","runs",()=>1],["Repeat suite","qa_runs",()=>1],["Quiet host","load_test",(r)=>r.run_id.startsWith("quiet")],["Host at 98% CPU","load_test",(r)=>r.run_id.startsWith("loaded")]];
+const groups=[];for(const[n,d,f]of sets){const j=await(await fetch(`/data/${d}/index.json`)).json();const r=j.runs.filter(r=>r.mode==="warden"&&f(r));
+ groups.push({n,x:r.map(r=>JSON.stringify(r).match(/"final_x_m":([\d.]+)/)[1]*1),m:r.reduce((s,r)=>s+r.host_summary.controller.post_containment.misses,0),rel:r.reduce((s,r)=>s+r.host_summary.controller.post_containment.releases,0)})}
+const nRuns=groups.reduce((s,g)=>s+g.x.length,0);
+const LINE=unc.find(e=>e.event==="run_started").config.stop_line_m,ev=(a,n)=>a.find(e=>e.event===n);
+const track=(a)=>{const c=a.filter(e=>e.event==="cycle").map(e=>[e.start_ns/1e9,e.robot_x_m,e.brake,e.robot_v_mps]);return(t)=>{let i=c.findIndex(p=>p[0]>t);if(i<0){const l=c.at(-1);return{x:l[1]+(l[3]>0?l[3]*(t-l[0]):0),b:l[2],v:l[3]}}if(i===0)i=1;const a=c[i-1],b=c[i];return{x:mix(a[1],b[1],(t-a[0])/(b[0]-a[0])),b:a[2],v:a[3]}}};
+const uT=track(unc),wT=track(war),wins=war.filter(e=>e.event==="perception_window"),det=ev(war,"runaway_detected"),con=ev(war,"containment_applied");
+const uMiss=(r)=>Math.max(0,Math.min(500,Math.floor((r-3)/.01)+(r>3?1:0)));
+// ---- 3D
+const R=new THREE.WebGLRenderer({canvas:$("gl"),antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const sc=new THREE.Scene();sc.background=new THREE.Color("#0a0d12");sc.fog=new THREE.Fog("#0a0d12",7,26);
+sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.28;
+const cam=new THREE.PerspectiveCamera(32,W/H,.05,80),std=(c,r=.5,m=.1,x={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...x});
+const add=(g,m,x=0,y=0,z=0,p=sc)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o},box=(x,y,z)=>new THREE.BoxGeometry(x,y,z),glow=(c,k=1)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),toneMapped:false});
+const fl=add(new THREE.PlaneGeometry(90,40),std("#1b2129",.38,.35));fl.rotation.x=-Math.PI/2;
+for(const z of[-1.15,1.15]){const l=add(box(60,.004,.045),glow("#3a4655",.8),10,.003,z);l.castShadow=false}
+const decal=(s,x,z,sz,col)=>{const c=document.createElement("canvas");c.width=512;c.height=256;const k=c.getContext("2d");k.fillStyle=col;k.font="600 150px 'IBM Plex Mono'";k.textAlign="center";k.textBaseline="middle";k.fillText(s,256,128);const m=new THREE.Mesh(new THREE.PlaneGeometry(sz*2,sz),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.75}));m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/2*0;m.position.set(x,.006,z);sc.add(m)};
+await document.fonts.load("600 20px 'IBM Plex Mono'");await document.fonts.load("600 20px 'IBM Plex Sans'");await document.fonts.load("500 20px 'IBM Plex Mono'");await document.fonts.load("400 20px 'IBM Plex Mono'");await document.fonts.load("400 20px 'IBM Plex Sans'");await document.fonts.load("500 20px 'IBM Plex Sans'");await document.fonts.load("700 20px 'IBM Plex Sans'");
+for(let i=0;i<20;i++){add(box(.02,.004,.12),glow("#55606e"),i,.004,1.05).castShadow=false;decal(i+"m",i,1.36,.22,"#6c7886")}
+const lineM=glow("#ffffff",1.5),ln=add(box(.07,.006,2.3),lineM,LINE,.005,0);ln.castShadow=false;decal("STOP",LINE+.0,-1.42,.36,"#E6E8EB");
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const up=std("#2c3a4c",.5,.5),sh=std("#39424e",.6,.4),bx=["#6b5a45","#5d5140","#7a684f","#3f4a57","#4f5b69"].map(c=>std(c,.85,0));
+for(const z of[-3.1,3.6])for(let x=-6;x<26;x+=2.4){for(const dz of[-.4,.4])add(box(.07,3.2,.07),up,x,1.6,z+dz);for(const y of[.25,1.25,2.25]){add(box(2.4,.06,.9),sh,x+1.2,y,z);for(let k=0;k<3;k++)if(rnd()>.18){const h=.35+rnd()*.4,w=.5+rnd()*.18;add(box(w,h,.6),bx[rnd()*5|0],x+.48+k*.74,y+.03+h/2,z+(rnd()-.5)*.1)}}}
+for(let x=-4;x<26;x+=4)add(box(2.4,.04,.12),glow("#cfe6ff",1.6),x,3.9,0).castShadow=false;
+sc.add(new THREE.HemisphereLight("#9fb6d0","#0c0f14",.5));
+const key=new THREE.SpotLight("#e9f3ff",42,14,.62,.6,1.8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;sc.add(key,key.target);
+const rim=new THREE.PointLight("#3FC1D9",.05,3,1.6);sc.add(rim);
+// robot, front at local x = 0
+const rb=new THREE.Group();sc.add(rb);const body=std("#aeb6bf",.42,.1),dark=std("#171b21",.4,.45),stripM=glow(C.cy,2);
+add(new RoundedBoxGeometry(.8,.2,.56,6,.07),body,-.4,.24,0,rb);add(new RoundedBoxGeometry(.82,.09,.58,4,.04),dark,-.4,.125,0,rb);
+add(new RoundedBoxGeometry(.56,.05,.44,4,.02),dark,-.44,.355,0,rb);const strip=add(new RoundedBoxGeometry(.806,.018,.566,4,.009),stripM,-.4,.185,0,rb);strip.castShadow=false;
+const wheels=[];for(const z of[-.27,.27])for(const x of[-.16,-.64]){const w=new THREE.Group();w.position.set(x,.1,z);rb.add(w);const t=add(new THREE.CylinderGeometry(.1,.1,.07,32),std("#0c0e11",.8),0,0,0,w);t.rotation.x=Math.PI/2;for(let i=0;i<5;i++){const s=add(box(.012,.13,.074),std("#8b95a1",.3,.8),0,0,0,w);s.rotation.z=i*Math.PI/5}wheels.push(w)}
+const mast=add(new THREE.CylinderGeometry(.07,.085,.07,40),dark,-.24,.41,0,rb),lid=new THREE.Group();lid.position.set(-.24,.475,0);rb.add(lid);add(new THREE.CylinderGeometry(.062,.062,.06,40),std("#0d1014",.15,.7),0,0,0,lid);add(box(.02,.03,.09),stripM,.052,0,0,lid).castShadow=false;add(new THREE.CylinderGeometry(.066,.066,.012,40),body,0,.036,0,lid);
+for(const z of[-.15,.15])add(new RoundedBoxGeometry(.02,.05,.12,3,.008),glow("#dff3ff",2.2),.0,.255,z,rb).castShadow=false;
+add(new RoundedBoxGeometry(.012,.05,.1,3,.005),dark,.002,.255,0,rb);
+const brk=glow(C.rd,0);for(const z of[-.18,.18])add(box(.012,.04,.13),brk,-.802,.26,z,rb).castShadow=false;
+const cp=new EffectComposer(R,new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:8}));cp.addPass(new RenderPass(sc,cam));cp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),.26,.5,1));cp.addPass(new OutputPass());
+function shot(p,col,t,pos,look,o={}){rb.position.x=p.x;wheels.forEach(w=>w.rotation.z=-p.x/.1);lid.rotation.y=t*9;stripM.color.set(col).multiplyScalar(1.9);rim.color.set(col);rim.position.set(p.x-.4,.07,0);brk.color.set(C.rd).multiplyScalar(p.b&&p.v>=0&&o.brake!==false?2.4:.05);
+ lineM.color.set(o.line||"#ffffff").multiplyScalar(1.5);key.position.set(p.x+1.2,4.4,2.2);key.target.position.set(p.x-.3,0,0);cam.fov=o.fov||32;cam.position.set(...pos);cam.lookAt(...look);if(o.shift)cam.setViewOffset(W,H,-o.shift,o.dy||0,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();cp.render()}
+// ---- 2D
+const g=$("g").getContext("2d");
+function T(s,x,y,{z=40,w=600,c=C.tx,a=1,al="left",m=0,ls=0}={}){if(a<=0)return 0;g.globalAlpha=a;g.font=`${w} ${z}px 'IBM Plex ${m?"Mono":"Sans"}'`;g.letterSpacing=ls+"px";g.fillStyle=c;g.textAlign=al;g.textBaseline="alphabetic";g.fillText(s,x,y);const q=g.measureText(s).width;g.globalAlpha=1;return q}
+function rise(s,x,y,t,t0,t1,o={}){const k=ease((t-t0)/.55),q=1-io((t-t1+.3)/.3);if(t<t0||t>t1)return;const z=o.z||40;g.save();g.beginPath();g.rect(0,y-z*1.05,W,z*1.4);g.clip();T(s,x,y+(1-k)*z*1.25,{...o,a:q*(o.a??1)});g.restore()}
+const B=(x,y,w,h,c,a=1,r=0)=>{if(a<=0||w<=0)return;g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();g.globalAlpha=1};
+const L=(x1,y1,x2,y2,c,w=2,d=[],a=1)=>{g.globalAlpha=a;g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1};
+const grad=(x0,y0,x1,y1,a,b,X,Y,w,h)=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(X,Y,w,h)};
+const foot=(s,a=1)=>T(s,96,1030,{z:22,w:500,c:"#A3ACB7",a});
+const SIM="Simulated robot, driven by recorded QNX 8.0 runs",VIR="Measured on QNX 8.0 under QEMU/KVM. Virtualized timing: compare runs, not absolute numbers.";
+function mark(x,y,z,a=1,al="left"){T("ThreadWarden",x,y,{z,w:700,a,al,ls:-z*.02})}
+// ---- scenes. VO starts: 1.2 7.2 15.3 21.2 36.3 46.8 58.9 70.8
+const run1=(t)=>pw(t,[[0,.3],[8.6,3],[13,4.33],[15,6.6]]);
+function s1(t){const r=run1(t),p=uT(r),bug=r>3,over=p.x>LINE,col=over?C.rd:bug?C.am:C.cy,x=p.x;
+ let pos,look,o={line:over?C.rd:"#fff",brake:false};
+ if(t<4.6){const k=t/4.6;pos=[x+mix(2.5,2.0,k),mix(.42,.55,k),mix(2.1,1.7,k)];look=[x-.35,.3,0]}
+ else if(t<8.2){const k=io((t-4.6)/3.6);pos=[LINE+mix(1.9,1.6,k),.3,mix(.75,.6,k)];look=[x-.4,.25,0];o.fov=26}
+ else if(t<12.4){const k=(t-8.2)/4.2;pos=[x+mix(1.25,1.0,k),mix(.95,.8,k),mix(1.35,1.6,k)];look=[x-.32,.3,-.05];o.shift=230}
+ else{const k=(t-12.4)/2.6;pos=[LINE+.35,mix(.5,.7,k),3.0];look=[mix(LINE-.1,LINE+1.9,io(k)),.3,0];o.fov=40}
+ shot(p,col,t,pos,look,o);grad(0,700,0,1080,"#0a0d1200","#0a0d12d8",0,700,W,380);if(bug)grad(0,0,900,0,"#0a0d12c8","#0a0d1200",0,0,900,H);
+ rise("One job.",96,880,t,1.3,4.6,{z:104,w:700});rise("Stop before the line.",96,880,t,4.7,7.1,{z:104,w:700});
+ const l=[["One thread hits a bug.",7.4,9.6],["It spins.",9.65,10.75],["It outranks the controller.",10.8,12.6],["Nobody is braking.",12.75,15]];
+ l.forEach(([s,a,b],i)=>rise(s,96,i===3?880:250,t,a,b,{z:i===3?104:72,w:700,c:i===3?"#fff":C.tx}));
+ if(t>8.5&&t<12.45){const a=io((t-8.5)/.3)*(1-io((t-12.2)/.25)),X=96,Y=420,w=640;B(X,Y,w,330,"#12171e",a*.94,6);
+  T("CPU core shared by both threads",X+28,Y+48,{z:22,w:500,c:C.mu,a});
+  const bar=(y,n,pr,u,c,s)=>{T(n,X+28,y,{z:28,w:600,a});T("priority "+pr,X+w-28,y,{z:22,w:500,m:1,c:C.mu,a,al:"right"});B(X+28,y+16,w-56,18,C.ln,a,3);B(X+28,y+16,(w-56)*u,18,c,a,3);T(s,X+28,y+62,{z:22,w:500,m:1,c,a})};
+  bar(Y+100,"perception",50,bug?1:.1,bug?C.am:C.cy,bug?"spinning, never yields":"normal burst");
+  const m=uMiss(r);bar(Y+214,"controller",40,bug?0:.1,bug?C.rd:C.cy,bug?`waiting: ${m} deadlines missed`:"on time")}
+ if(t>12.75){const a=io((t-12.8)/.3);B(1316,792,532,124,"#0a0d12",.8*a,6);T(`${uMiss(r)} deadlines missed`,1824,842,{z:34,w:600,m:1,c:C.rd,al:"right",a});const d=p.x-LINE;T(d>0?`${d.toFixed(2)} m past the line`:`${(-d).toFixed(2)} m to the line`,1824,892,{z:34,w:600,m:1,c:d>0?C.rd:C.tx,al:"right",a})}
+ foot(SIM);B(0,0,W,H,"#0a0d12",1-io(t/.9))}
+function s3(t){const u=t-15,p=wT(6);shot({...p,b:false},C.gr,t,[p.x+mix(1.5,1.15,io(u/6)),mix(.4,.62,u/6),mix(1.35,1.9,u/6)],[p.x-.4,.28,0],{shift:545,fov:32});
+ grad(0,0,1150,0,"#0a0d12f2","#0a0d1200",0,0,1150,H);rise("ThreadWarden",96,500,t,15.35,21,{z:148,w:700,ls:-4});
+ rise("One runaway thread",100,600,t,16.8,21,{z:52,w:500,c:"#C9D0D8"});rise("shouldn't take the robot with it.",100,664,t,17.0,21,{z:52,w:500,c:"#C9D0D8"});foot(SIM);B(0,0,W,H,"#fff",.75*(1-ease(u/.5)));B(0,0,W,H,C.bg,io((u-5.7)/.3))}
+function s4(t){const u=t-21;B(0,0,W,H,C.bg);const X=860,Y=250,w=960,h=560,A=u<5.85,Bb=u>=5.85&&u<9.1;
+ if(A){const a=io(u/.35)*(1-io((u-5.6)/.25));rise("It watches the",96,400,t,21.25,26.85,{z:62,w:700});rise("thread's own clock.",96,474,t,21.35,26.85,{z:62,w:700});
+  const dms=(det.detection_latency_ns/1e6).toFixed(1);rise(`Caught in ${dms} ms.`,96,600,t,24.2,26.85,{z:52,w:600,c:C.am});
+  T("perception CPU use, every 10 ms",X,Y-34,{z:26,w:500,c:C.mu,a});const i0=288,n=18,seen=Math.floor(pw(u,[[.4,0],[2.2,13],[3.6,17],[5,18]])),bw=w/n,th=det.threshold;
+  for(const q of[0,.5,1]){L(X,Y+h*(1-q),X+w,Y+h*(1-q),C.ln,1,[],a);T(q*100+"%",X-16,Y+h*(1-q)+8,{z:22,w:500,m:1,c:C.mu,al:"right",a})}
+  L(X,Y+h*(1-th),X+w,Y+h*(1-th),C.tx,2,[10,8],a);T(`runaway above ${th*100}%`,X+6,Y+h*(1-th)-14,{z:24,w:500,a});
+  for(let i=0;i<Math.min(n,seen);i++){const q=wins[i0+i],ap=ease((u-.4-i*.13)/.3);B(X+i*bw+6,Y+h*(1-q.util*ap),bw-12,h*q.util*ap,q.util>th?C.am:C.cy,a,3)}
+  T("real samples from a warden run",X+w,Y+h+44,{z:22,w:500,c:C.mu,al:"right",a})}
+ else if(Bb){rise("Then the QNX kernel",96,330,t,26.95,30.1,{z:72,w:700});rise("takes over.",96,414,t,27.05,30.1,{z:72,w:700});const a=io((u-6.2)/.35)*(1-io((u-8.85)/.25));
+  B(96,520,1728,230,C.sf,a,6);const s=" pthread_setschedparam(tid, SCHED_SPORADIC, &sp);",k=Math.floor(cl((u-6.4)/1.1)*s.length);T(s.slice(1,k+1),140,618,{z:46,w:500,m:1,a});
+  if(u>7.7)T(`kernel readback: ${con.readback.policy}, applied ${(con.containment_latency_ns/1e6).toFixed(1)} ms after the bug`,140,694,{z:30,w:500,m:1,c:C.gr,a:a*io((u-7.7)/.3)})}
+ else{const a=io((u-9.1)/.35)*(1-io((u-14.6)/.35)),b=con.readback.sched_ss_init_budget_ns/1e6,P=con.readback.sched_ss_repl_period_ns/1e6;rise("A small slice of time.",96,250,t,30.25,35.9,{z:72,w:700});rise("Then out of the way.",96,334,t,33.1,35.9,{z:72,w:700,c:C.cy});
+  const x0=330,ww=1494,pr=(u-9.3)/4*3,px=ww/3;const row=(y,n,s,c)=>{T(n,96,y+44,{z:30,w:600,a});T(s,96,y+80,{z:22,w:500,m:1,c:C.mu,a});B(x0,y,ww,96,C.sf,a,4)};row(470,"perception",`prio ${con.readback.sched_priority}`);row(590,"controller",`prio ${unc.find(e=>e.event==="run_started").config.prio_controller}`);row(710,"perception",`prio ${con.readback.sched_ss_low_priority}`);
+  const seg=(y,s,e,c,al=1)=>{const E=Math.min(e,pr);if(E>s)B(x0+s*px+2,y+10,(E-s)*px-4,76,c,a*al,3)};for(let i=0;i<3;i++){const f=b/P;seg(470,i,i+f,C.am);seg(590,i+f,i+f+.1,C.cy);seg(710,i+f+.1,i+1,C.am,.35);L(x0+i*px,460,x0+i*px,816,C.mu,1,[4,6],a);T(`${i*P} ms`,x0+i*px,852,{z:22,w:500,m:1,c:C.mu,a})}
+  T(`${b} ms at full priority every ${P} ms, then it drops below the controller. Illustration of the kernel settings used.`,96,930,{z:26,w:500,c:C.mu,a})}
+ foot(VIR)}
+const cut=(s,n)=>{const o=[""];for(const w of s.split(" ")){if(o.at(-1)&&(o.at(-1)+" "+w).length>n)o.push("  "+w);else o[o.length-1]+=(o.at(-1)?" ":"")+w}return o},O=ses[2].out.map(x=>x[1].trim()),pick=(q)=>O.find(x=>x.includes(q));
+const j=(q,k)=>{const o=JSON.parse(pick(q));return k(o)};
+const term=[[.25,"$ "+ses[0].cmd,"c"],[1.35,ses[0].out[0][1],"o"],[2.5,"$ "+ses[2].cmd,"c"],[4.45,pick("runaway_detected").split(', "util"')[0]+" ...","am"],[5.85,pick("containment_applied").split(', "call_ns"')[0]+" ...","gr"],[6.3,pick("post_injection"),"o"],[6.6,pick("post_containment"),"gr"],[7.35,pick("robot:"),"cy"]];
+function s5(t){const u=t-36,r=3+(u-4.65)*.5,p=wT(Math.max(.55,r)),bug=r>3&&r<con.t_ns/1e9,done=p.v<.02,col=bug?C.am:r>3?(done?C.gr:C.cy):C.cy;
+ const k=io((u-2)/6);shot(p,u>4.45&&u<5.85?C.am:col,t,[p.x+mix(1.9,1.5,k),mix(.55,.75,k),mix(2.3,2.5,k)],[p.x-.2,.2,0],{shift:540,dy:0,fov:36});
+ grad(1100,0,1500,0,"#0a0d12ff","#0a0d1200",1100,0,400,H);B(0,0,1101,H,"#0a0d12");B(64,130,1090,800,C.sf,1,8);B(64,130,1090,58,"#1d242d",1,8);T("QNX 8.0 target",92,168,{z:24,w:600});T("recorded session, edited for time",1126,168,{z:20,w:500,c:C.mu,al:"right"});
+ let y=240;for(const[t0,s,c]of term){if(u<t0)break;const typed=c==="c"?s.slice(0,2+Math.floor((u-t0)/.022)):s;const a=c==="c"?1:io((u-t0)/.2);for(const q of cut(typed,70)){T(q,92,y,{z:24,w:c==="o"?400:500,m:1,c:C[c]||(c==="c"?"#fff":"#B7BFC9"),a});y+=36}y+=c==="c"?4:20}
+ const chip=(s,c,a0,a1)=>{if(u>a0&&u<a1){const a=io((u-a0)/.25)*(1-io((u-a1+.25)/.25));T(s,1824,190,{z:52,w:700,c,al:"right",a})}};chip("Runaway detected",C.am,4.45,5.85);chip("Contained",C.gr,5.9,7.5);chip(`Stopped ${(LINE-wT(7).x).toFixed(3)} m short`,C.gr,7.75,10.6);
+ T("robot replay at half speed",1824,1030,{z:22,w:500,c:"#A3ACB7",al:"right"});foot("Simulated robot, replaying this run. Virtualized QNX target.");B(0,0,W,H,C.bg,Math.max(1-io(u/.35),io((u-10.2)/.3)))}
+const FA=$("fa"),FB=$("fb");async function dash(f,id){await new Promise(r=>{f.onload=r;f.src="/dashboard/index.html"});const w=f.contentWindow;Object.defineProperty(w,"devicePixelRatio",{value:2.5});const s=w.document.getElementById("runSelect");for(let i=0;i<100&&!w.eval("state.sel");i++)await new Promise(r=>setTimeout(r,50));
+ await w.eval(`select(state.index.runs.find(r=>r.run_id===${JSON.stringify(id)}))`);await new Promise(r=>setTimeout(r,1500));w.eval("renderAll();setT(0)");for(const o of s.options)if(o.textContent.includes(id))o.selected=true;
+ const rc=(e)=>{const b=e.getBoundingClientRect();return[b.x-8,b.y-8,b.width+16,b.height+16]};const cv=[...w.document.querySelectorAll("canvas")].map(c=>rc(c.closest("section,.panel,.card")||c.parentElement));f._r=cv;f._w=w}
+await dash(FA,S+"_uncontained_r1");await dash(FB,S+"_warden_r1");window._rects=[FA._r,FB._r];
+const fit=([x,y,w,h],pad=70,bot=190)=>{const z=Math.min((W-2*pad)/w,(H-pad-bot)/h);return[z,(W-w*z)/2-x*z,pad+((H-pad-bot)-h*z)/2-y*z]},mx=(a,b,k)=>[0,1,2].map(i=>mix(a[i],b[i],k));
+const dim=(q,v,k)=>{if(k<=0)return;const[x,y,w,h]=[q[0]*v[0]+v[1],q[1]*v[0]+v[2],q[2]*v[0],q[3]*v[0]];for(const a of[[0,0,W,y],[0,y+h,W,H-y-h],[0,y,x,h],[x+w,y,W-x-w,h]])B(a[0],a[1],a[2],Math.max(0,a[3]),C.bg,.93*k)};
+function put(f,v,a){f.style.visibility="visible";f.style.opacity=a;f.style.transform=`translate(${v[1]}px,${v[2]}px) scale(${v[0]})`}
+function s6(t){const u=t-46.5,full=[W/1440,0,0],wide=[1.2,96,24];B(0,0,W,H,C.bg,0);const first=u<8.55,f=first?FA:FB,[tl,rp]=[f._r[0],f._r.at(-1)];
+ if(first){f._w.setT(pw(u,[[.6,0],[3.6,3000],[8.3,8250]]));let v=mx(wide,fit(tl),io((u-1.5)/1.1));v=mx(v,fit(rp),io((u-5.4)/1.1));put(f,v,io(u/.4));const k2=io((u-5.4)/1.1);dim(tl,v,io((u-1.9)/.7)*(1-io(k2*4)));dim(rp,v,io(k2*4-3))}
+ else{f._w.setT(pw(u,[[8.55,2600],[10.2,3800],[11.3,6500]]));const k2=io((u-10)/.8),v=mx(fit(tl),fit(rp),k2);put(f,v,1);dim(tl,v,1-io(k2*4));dim(rp,v,io(k2*4-3))}
+ grad(0,860,0,980,"#0E111600","#0E1116ff",0,860,W,120);B(0,979,W,101,C.bg);
+ if(u>1.4&&u<8.55){rise("Without ThreadWarden",96,950,t,48,55,{z:44,w:700});const m=uMiss(9);rise(`${m} missed deadlines`,640,950,t,50.4,55,{z:38,w:600,m:1,c:C.rd});const x=f._w.eval("state.lanes").length&&uEnd;rise(`${x.toFixed(2)} m past the line`,1824,950,t,52.2,55,{z:38,w:600,m:1,c:C.rd,al:"right"})}
+ if(!first){rise("With ThreadWarden",96,950,t,55.05,60,{z:44,w:700});rise(`${wMiss} missed, before containment`,640,950,t,55.5,60,{z:38,w:600,m:1,c:C.gr});rise("stopped in time",1824,950,t,56.6,60,{z:38,w:600,m:1,c:C.gr,al:"right"})}
+ foot(VIR);B(0,0,W,H,C.bg,io((u-11.7)/.3))}
+const wMiss=(await(await fetch("/data/runs/index.json")).json()).runs.find(r=>r.run_id===S+"_warden_r1").host_summary.controller.misses;const uEnd=JSON.stringify(ev(unc,"run_completed")).match(/"overshoot_m":(-?[\d.]+)/)[1]*1;
+function s7(t){const u=t-58.6;B(0,0,W,H,C.bg);rise(`${nRuns} runs.`,96,330,t,59.0,70.2,{z:120,w:700});rise(`${nRuns} stops.`,96,462,t,66,70.2,{z:120,w:700,c:C.gr});
+ rise("Even with the host",100,580,t,60.8,70.2,{z:40,w:500,c:"#C9D0D8"});rise("starved of CPU.",100,632,t,60.9,70.2,{z:40,w:500,c:"#C9D0D8"});
+ const x0=860,x1=1500,y0=130,a=io(u/.4)*(1-io((u-11.3)/.4)),sx=(m)=>x0+(m-7.6)/(9-7.6)*(x1-x0),yb=y0+30*25+60;L(sx(LINE),y0-20,sx(LINE),yb,"#fff",5,[],a);T("stop line",sx(LINE),y0-38,{z:24,w:600,al:"center",a});T("missed after containment",1824,y0-38,{z:24,w:500,c:C.mu,al:"right",a});
+ let i=0;groups.forEach((G,q)=>{const t0=[.5,1.1,1.7,2.6][q],Y=y0+i*25+q*20;G.x.forEach((x,k)=>{const y=Y+k*25+12,e=ease((u-t0-k*.07)/2.2);L(x0,y,x1,y,C.ln,1,[],a);if(u>t0){L(x0,y,sx(mix(7.6,x,e)),y,C.cy,3,[],a*.45);B(sx(mix(7.6,x,e))-18,y-7,18,14,e>.995&&u>7?C.gr:C.cy,a,3)}});
+  const my=Y+G.x.length*12.5;T(G.n,x0-24,my+6,{z:24,w:600,al:"right",a:a*(q===0||u>0?1:0)*(u>6.5&&0?0:1)});if(u>4.6)T(`${G.m} of ${G.rel.toLocaleString("en-US")}`,1824,my+8,{z:28,w:600,m:1,c:G.m?C.am:C.tx,al:"right",a:a*io((u-4.6)/.3)});i+=G.x.length});
+ for(const m of[8,8.5,9])T(m.toFixed(1)+" m",sx(m),yb+34,{z:22,w:500,m:1,c:C.mu,al:"center",a});foot(VIR,a)}
+function s8(t){const u=t-70.4,p=wT(6);shot({...p,b:false},C.gr,t,[p.x+mix(2.0,2.5,u/9.6),mix(.5,.62,u/9.6),mix(2.0,2.4,u/9.6)],[p.x-.15,.28,0],{shift:440,fov:32});grad(0,0,1250,0,"#0a0d12f2","#0a0d1200",0,0,1250,H);
+ rise("ThreadWarden",96,380,t,70.85,90,{z:148,w:700,ls:-4});[["Detect the runaway.",71.9,C.am],["Let the kernel contain it.",73.15,C.cy],["Stop in time.",74.7,C.gr]].forEach(([s,a,c],i)=>rise(s,100,490+i*72,t,a,90,{z:54,w:600,c}));
+ const a=io((u-5.4)/.5);T("github.com/ShogunAce/threadwarden",100,790,{z:36,w:500,m:1,a});T("Open source. Built on QNX 8.0.",100,842,{z:30,w:500,c:"#C9D0D8",a});foot(SIM+". Virtualized timing.");B(0,0,W,H,C.bg,Math.max(1-io(u/.35),io((u-8.9)/.7)))}
+window.DUR=80;window.renderAt=(t)=>{g.clearRect(0,0,W,H);for(const f of[FA,FB])f.style.visibility="hidden";const d3=t<21||(t>=36&&t<46.5)||t>=70.4;$("gl").style.visibility=d3?"visible":"hidden";
+ (t<15?s1:t<21?s3:t<36?s4:t<46.5?s5:t<58.6?s6:t<70.4?s7:s8)(t);return true};
+window.info={groups,uEnd,nRuns};window.READY=true;
+</script>

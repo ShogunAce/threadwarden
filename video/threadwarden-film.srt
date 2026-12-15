@@ -1,0 +1,87 @@
+1
+00:00:01,200 --> 00:00:04,400
+This robot has one job that really matters.
+
+2
+00:00:04,800 --> 00:00:06,600
+Stop before the line.
+
+3
+00:00:07,200 --> 00:00:09,400
+But one of its threads just hit a bug.
+
+4
+00:00:09,600 --> 00:00:12,400
+It's spinning. It outranks the controller.
+
+5
+00:00:12,700 --> 00:00:14,400
+And nobody is braking.
+
+6
+00:00:15,300 --> 00:00:16,600
+Meet ThreadWarden.
+
+7
+00:00:16,800 --> 00:00:20,300
+It stops a runaway thread from taking the whole robot with it.
+
+8
+00:00:21,200 --> 00:00:26,800
+It watches the thread's own CPU clock, and catches the runaway in about thirty milliseconds.
+
+9
+00:00:27,100 --> 00:00:29,800
+Then it hands the job to the QNX kernel.
+
+10
+00:00:30,200 --> 00:00:35,400
+Sporadic scheduling gives that thread a small slice of time, then moves it out of the way.
+
+11
+00:00:36,300 --> 00:00:40,200
+Here it is, running on QNX 8. One command.
+
+12
+00:00:40,500 --> 00:00:43,300
+Runaway detected. Contained by the kernel.
+
+13
+00:00:43,600 --> 00:00:45,800
+And the robot stops short of the line.
+
+14
+00:00:46,800 --> 00:00:48,600
+And you can see all of it.
+
+15
+00:00:48,800 --> 00:00:54,900
+Without ThreadWarden: 500 missed deadlines, and a robot almost 8 meters past the line.
+
+16
+00:00:55,200 --> 00:00:58,100
+With it: three. And a clean stop.
+
+17
+00:00:58,900 --> 00:01:00,800
+We ran it thirty times.
+
+18
+00:01:00,900 --> 00:01:03,700
+We even starved the host machine of CPU.
+
+19
+00:01:04,000 --> 00:01:05,700
+Some deadlines slipped.
+
+20
+00:01:05,900 --> 00:01:09,900
+But the robot stopped before the line. Every single time.
+
+21
+00:01:10,800 --> 00:01:11,800
+ThreadWarden.
+
+22
+00:01:11,900 --> 00:01:15,900
+Detect the runaway. Let the kernel contain it. Stop in time.

@@ -1,0 +1,17 @@
+// node video/render.mjs stills 1,5,9   |   node video/render.mjs film [workers] [fps] [from s] [to s]
+// Needs: python -m http.server 8766 at the repo root, Edge, ffmpeg, and video/build from the steps in video/README.md.
+import { spawn } from "node:child_process"; import { writeFileSync, mkdirSync, mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path";
+const [mode, a1, a2, from, to] = process.argv.slice(2), sleep = (n) => new Promise((r) => setTimeout(r, n)), out = "video/build/frames"; mkdirSync(out, { recursive: true });
+async function open(port) {
+  const edge = spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "twf"))}`, "--no-first-run", "--disable-extensions", "--disable-sync", "--hide-scrollbars", "--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--window-size=1920,1080", "about:blank"]);
+  let page; for (let i = 0; i < 60 && !page; i++) { await sleep(250); try { page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page" && t.url === "about:blank"); } catch {} }
+  const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r)); let id = 0; const pend = new Map();
+  ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.method === "Runtime.exceptionThrown") console.log("EXC", d.params.exceptionDetails.exception?.description); if (pend.has(d.id)) { pend.get(d.id)(d.result ?? d); pend.delete(d.id); } };
+  const send = (method, params = {}) => new Promise((r) => { pend.set(++id, r); ws.send(JSON.stringify({ id, method, params })); }), ev = async (e) => { const r = await send("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description); return r.result?.value; };
+  await send("Runtime.enable"); await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false }); await send("Page.navigate", { url: "http://127.0.0.1:8766/video/film.html" });
+  for (let i = 0; i < 480; i++) { await sleep(250); if (await ev("window.READY===true").catch(() => false)) break; if (i === 479) throw Error("page never became ready"); }
+  return { ev, snap: async (t, f) => { await ev(`renderAt(${t})`); writeFileSync(f, Buffer.from((await send("Page.captureScreenshot", { format: "jpeg", quality: 95 })).data, "base64")); }, close: async () => { await send("Browser.close"); edge.kill(); } };
+}
+if (mode === "stills") { const p = await open(9400); console.log(JSON.stringify(await p.ev("({info,rects:_rects,gpu:(()=>{const g=document.createElement('canvas').getContext('webgl');return g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)})()})"))); for (const t of a1.split(",")) { const s = Date.now(); await p.snap(+t, `video/build/still_${t}.jpg`); console.log(t, Date.now() - s, "ms"); } await p.close(); }
+else { const n = +a1 || 4, fps = +a2 || 30, N = Math.round((+to || 80) * fps); let next = Math.round((+from || 0) * fps); const t0 = Date.now(); const pages = []; for (let k = 0; k < n; k++) pages.push(await open(9401 + k)); await Promise.all(pages.map(async (p) => { while (next < N) { const i = next++; await p.snap(i / fps, `${out}/${String(i).padStart(5, "0")}.jpg`); if (i % 300 === 0) console.log(i, "/", N, Math.round((Date.now() - t0) / 1000) + "s"); } await p.close(); })); }
+process.exit(0);
