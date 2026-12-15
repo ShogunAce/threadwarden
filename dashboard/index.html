@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThreadWarden</title>
+<meta name="description" content="Real QNX 8.0 runs: a runaway thread detected from its CPU-time clock and contained with SCHED_SPORADIC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="wordmark">ThreadWarden</span>
+    <span class="tag">Detect the runaway. Let the kernel contain it. Prove the deadline held.</span>
+  </div>
+  <div class="badges">
+    <span id="targetBadge" class="badge mono">loading target</span>
+  </div>
+  <div class="picker">
+    <label for="runSelect">Run</label>
+    <select id="runSelect" class="mono"></select>
+    <span id="runSha" class="mono muted" title="SHA-256 of the loaded JSONL"></span>
+    <a id="rawLink" class="mono" href="#">raw JSONL</a>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main id="main">
+  <section class="hero">
+    <div class="panel timeline">
+      <div class="panel-head">
+        <h2>Deadline timeline <span id="tlMode" class="mono muted"></span></h2>
+        <div class="legend">
+          <span><i class="sw nominal"></i>met deadline</span>
+          <span><i class="sw miss"></i>missed</span>
+          <span><i class="sw rogue"></i>bug injected</span>
+          <span><i class="sw contained"></i>contained</span>
+        </div>
+      </div>
+      <canvas id="timeline" aria-label="Controller response time per cycle"></canvas>
+      <p class="caption">One bar per controller release: completion time after release (ms). Dashed line: 10 ms deadline. Releases that never ran are drawn full height in red.</p>
+    </div>
+    <div class="panel replay">
+      <div class="panel-head">
+        <h2>Robot replay <span class="label-sim">simulated model</span></h2>
+        <span id="replayClock" class="mono muted">t = 0.000 s</span>
+      </div>
+      <div id="lanes"></div>
+      <div class="controls">
+        <button id="playBtn" type="button" class="mono">Play</button>
+        <input id="scrub" type="range" min="0" max="8200" value="0" step="10" aria-label="Replay time">
+      </div>
+      <p class="caption">Positions come from the recorded controller cycles. Between executions the robot keeps its last command, exactly as the model did on target.</p>
+    </div>
+  </section>
+
+  <section class="proof" id="proof"></section>
+
+  <section class="lower">
+    <div class="panel">
+      <h2>Sporadic config <span class="muted">(kernel readback)</span></h2>
+      <div id="sporadic" class="kv mono"></div>
+    </div>
+    <div class="panel">
+      <h2>Event log <span id="logRun" class="mono muted"></span></h2>
+      <div id="eventLog" class="log mono"></div>
+    </div>
+    <div class="panel wide">
+      <h2>Every run <span class="muted">(host-verified against the on-target summary)</span></h2>
+      <div class="table-wrap"><table id="runTable" class="mono"></table></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Every number on this page is read from <span class="mono">data/index.json</span> and the run JSONL files, produced by a qcc-built binary on a QNX 8.0 target. Timing is virtualized (QEMU+KVM nested under WSL2/Hyper-V): compare modes against each other, not against hardware guarantees. The robot is a simulated model with no actuators.</p>
+    <p class="muted">Drop a ThreadWarden JSONL file anywhere on this page to view it locally (not verified).</p>
+  </footer>
+</main>
+
+<div id="drop" class="drop" hidden>Drop a ThreadWarden JSONL file</div>
+<script src="app.js"></script>
+</body>
+</html>

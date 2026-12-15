@@ -1,0 +1,5 @@
+# Run data is hashed (SHA-256 in index.json): never let git rewrite its bytes.
+data/** -text
+dashboard/data/** -text
+*.sh text eol=lf
+*.py text eol=lf
