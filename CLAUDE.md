@@ -290,4 +290,4 @@ Empty state: if no runs load, show which file was missing and how to generate it
 ## 11. Current phase
 
 Update this line at the end of every phase:
-`CURRENT PHASE: 7 QA (published 2026-12-14 20:15: https://github.com/ShogunAce/threadwarden public, Pages live at https://shogunace.github.io/threadwarden/, clean-clone build tested; Phase 5 dashboard done and checked at 1440 and 375 px; Phases 0-4 done 2026-12-14 ~19:55: suite 20261215T034401Z, 25/25 runs verified in data/runs/index.json; Windows SDP host + QEMU/KVM in WSL2, ssh alias "qnx" in WSL)`
+`CURRENT PHASE: 7 QA done, video and Devpost submission left for Ace (full QA pass 2026-12-14 late evening: repeat suite data/qa_runs and data/load_test show post-containment misses under host load, documented in README; published 2026-12-14 20:15: https://github.com/ShogunAce/threadwarden public, Pages live at https://shogunace.github.io/threadwarden/, clean-clone build tested; Phase 5 dashboard done and checked at 1440 and 375 px; Phases 0-4 done 2026-12-14 ~19:55: suite 20261215T034401Z, 25/25 runs verified in data/runs/index.json; Windows SDP host + QEMU/KVM in WSL2, ssh alias "qnx" in WSL)`

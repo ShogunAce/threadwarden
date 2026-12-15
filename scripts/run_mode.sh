@@ -23,6 +23,13 @@ probe=$!
 ssh -T -n qnx "cd /data/home/root/tw_runs && /data/home/root/threadwarden --mode=$mode --run-id=$run_id --virt='$VIRT' --out=$run_id.jsonl $*"
 wait $probe
 scp -q "qnx:/data/home/root/tw_runs/$run_id.jsonl" "$dest/$run_id.jsonl"
+# The target disk is small (61 MB): drop its copy once the local one is confirmed identical.
+remote=$(ssh -T -n qnx "cksum /data/home/root/tw_runs/$run_id.jsonl" | awk '{print $1, $2}')
+if [ "$remote" = "$(cksum "$dest/$run_id.jsonl" | awk '{print $1, $2}')" ]; then
+    ssh -T -n qnx "rm -f /data/home/root/tw_runs/$run_id.jsonl"
+else
+    echo "  WARNING: checksum mismatch, copy kept on target" >&2
+fi
 python3 - "$dest/$run_id.jsonl" <<'EOF'
 import json, sys
 ev = [json.loads(l) for l in open(sys.argv[1])]

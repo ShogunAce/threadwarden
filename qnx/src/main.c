@@ -162,6 +162,7 @@ int main(int argc, char **argv)
         case 'M': c->ss_max_repl = atoi(optarg); break;
         case 'u': c->detect_util = atof(optarg); break;
         case 'n': c->detect_windows = atoi(optarg); break;
+        case 'h': usage(); return 0;
         default: usage(); return 2;
         }
     }
@@ -220,7 +221,21 @@ int main(int argc, char **argv)
             return 2;
         }
     }
-    if (c->ss_low_prio >= c->prio_perception || c->ss_budget_ns > c->ss_repl_period_ns || c->ss_max_repl < 1 ||
+    /* One controller event per period must fit in the append-only log, or the run could not be verified. */
+    if (c->period_ns < ms(1) || c->duration_ns < c->period_ns || c->duration_ns / c->period_ns > TW_LOG_CAP - 64 ||
+        c->ctrl_work_ns < 0 || c->ctrl_work_ns >= c->period_ns || c->perc_work_ns < 0 || c->perc_work_ns >= c->period_ns) {
+        run_error(sh, "invalid timing parameters", EINVAL);
+        return 2;
+    }
+    if (c->mode != MODE_BASELINE && (c->inject_ns < 0 || c->inject_ns >= c->duration_ns)) {
+        run_error(sh, "injection time must fall inside the run", EINVAL);
+        return 2;
+    }
+    if (c->detect_windows < 1 || !(c->detect_util > 0.0 && c->detect_util < 1.0)) {
+        run_error(sh, "invalid detection parameters", EINVAL);
+        return 2;
+    }
+    if (c->ss_low_prio >= c->prio_perception || c->ss_budget_ns <= 0 || c->ss_budget_ns > c->ss_repl_period_ns || c->ss_max_repl < 1 ||
         c->ss_max_repl >= SS_REPL_MAX) {
         run_error(sh, "invalid sporadic parameters", EINVAL);
         return 2;

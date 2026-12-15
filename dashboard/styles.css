@@ -26,7 +26,7 @@ a { color: var(--nominal); }
 .brand { display: flex; flex-direction: column; }
 .wordmark { font-weight: 600; font-size: 18px; letter-spacing: 0.01em; }
 .tag { color: var(--muted); font-size: 12px; }
-.badge { border: 1px solid var(--line); padding: 4px 8px; border-radius: 4px; font-size: 12px; color: var(--muted); }
+.badge { display: inline-block; border: 1px solid var(--line); padding: 4px 8px; border-radius: 4px; font-size: 12px; color: var(--muted); }
 .picker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; }
 .picker label { color: var(--muted); }
 select { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; font-size: 12px; max-width: 100%; }
@@ -76,7 +76,10 @@ th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--li
 th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
 th { color: var(--muted); font-weight: 500; font-family: var(--sans); }
 tr.sel td { background: #1d242d; }
-tr { cursor: pointer; }
+tbody tr.run { cursor: pointer; }
+tbody tr.run:hover td { background: #1a2028; }
+tr.agg td { color: var(--muted); border-bottom-color: var(--muted); }
+:focus-visible { outline: 2px solid var(--nominal); outline-offset: 1px; }
 .pill { font-size: 10px; padding: 1px 6px; border-radius: 3px; border: 1px solid; }
 .pill.ok { color: var(--muted); border-color: var(--line); }
 .pill.bad { color: var(--miss); border-color: var(--miss); }

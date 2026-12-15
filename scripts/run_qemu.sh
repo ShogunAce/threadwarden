@@ -4,7 +4,13 @@
 # forward (host 2222 -> target 22) instead of a host bridge.
 # Usage (inside WSL): scripts/run_qemu.sh [start|stop|status]
 set -euo pipefail
-VM_DIR=${VM_DIR:-/mnt/c/Users/coled/qnxvm/tw_qemu}
+# Default: the first <Windows user>/qnxvm/tw_qemu found. Set VM_DIR if your image is elsewhere.
+if [ -z "${VM_DIR:-}" ]; then
+    for d in /mnt/c/Users/*/qnxvm/tw_qemu; do [ -d "$d/output" ] && VM_DIR=$d && break; done
+fi
+if [ ! -d "${VM_DIR:-}" ]; then
+    echo "no QEMU image found: set VM_DIR to your mkqnximage directory (docs/codelab.md, step 0.3)" >&2; exit 1
+fi
 CPUS=${CPUS:-4}
 RAM=${RAM:-1G}
 SSH_PORT=${SSH_PORT:-2222}

@@ -86,9 +86,15 @@ function buildPicker() {
     if (!runs.length) continue;
     const g = el("optgroup", { label: mode });
     for (const r of runs) {
-      const flag = r.verified ? "" : r.status === "incomplete" ? "  [run incomplete]" : "  [mismatch]";
+      const flag = r.verified ? "" : r.status === "incomplete" ? "  [run incomplete]" : `  [${r.status}]`;
       g.append(el("option", { value: r.file, text: `${mode} r${repOf(r.run_id) || "?"}  ${r.run_id}${flag}` }));
     }
+    sel.append(g);
+  }
+  const bad = state.index.runs.filter((r) => !MODES.includes(r.mode));
+  if (bad.length) {
+    const g = el("optgroup", { label: "invalid" });
+    for (const r of bad) g.append(el("option", { value: r.file, text: `${r.run_id}  [invalid]` }));
     sel.append(g);
   }
   const def = state.index.runs.find((r) => r.mode === "warden" && r.verified) || state.index.runs[0];
@@ -101,21 +107,41 @@ function pairFor(meta, mode) {
   return runs.find((r) => suiteOf(r.run_id) === suiteOf(meta.run_id) && repOf(r.run_id) === repOf(meta.run_id)) || runs[0];
 }
 
+let selectSeq = 0;
 async function select(meta) {
-  state.local = null;
+  const seq = ++selectSeq;
+  try {
+    await loadSelection(meta, seq);
+  } catch (e) {
+    if (seq !== selectSeq) return;
+    if (!state.sel) throw e;
+    showBanner(`Could not load ${meta.file}: ${e.message}. Still showing ${state.sel.meta.run_id}.`);
+    if (!state.local) $("runSelect").value = state.sel.meta.file;
+  }
+}
+
+async function loadSelection(meta, seq) {
   const run = await getRun(meta);
-  state.sel = run;
+  if (!run.cfg) throw new Error("no valid run_started event");
   const lanes = [];
   for (const mode of ["uncontained", "warden"]) {
     const m = meta.mode === mode ? meta : pairFor(meta, mode);
     if (m) lanes.push(await getRun(m));
   }
   if (!["uncontained", "warden"].includes(meta.mode)) lanes.push(run);
+  if (seq !== selectSeq) return; // a newer selection won
+  state.local = null;
+  state.sel = run;
   state.lanes = lanes;
   renderAll();
 }
 
 // ---------- header, banners ----------
+function showBanner(msg) {
+  $("banner").hidden = !msg;
+  $("banner").textContent = msg;
+}
+
 function renderHeader() {
   const r = state.sel;
   const i = r.info || {};
@@ -129,13 +155,12 @@ function renderHeader() {
     $("rawLink").hidden = false;
     $("rawLink").href = "data/" + r.meta.file;
   }
-  const b = $("banner");
   const msgs = [];
   if (state.local) msgs.push("Local file: shown as recorded, not host-verified.");
   if (!r.completed) msgs.push("Run incomplete: no run_completed event. Never averaged in.");
   if (r.meta.status === "mismatch") msgs.push("Mismatch: host recomputation disagrees with the on-target summary: " + r.meta.problems.slice(0, 3).join("; "));
-  b.hidden = !msgs.length;
-  b.textContent = msgs.join("  ");
+  if (r.meta.status === "invalid") msgs.push("Invalid file: " + r.meta.problems.slice(0, 3).join("; "));
+  showBanner(msgs.join("  "));
 }
 
 // ---------- canvas helpers ----------
@@ -211,14 +236,25 @@ function drawTimeline() {
   if (r.bug) marker(r.bug.t_ns, C.rogue, "bug injected", 0);
   if (r.applied) {
     const ok = containedVerified(r);
-    marker(r.applied.t_ns, ok ? C.contained : C.miss,
-      `contained ${ms(r.applied.containment_latency_ns, 1)} ms after injection` + (ok ? "" : " (misses after)"), 1);
+    marker(r.applied.t_ns, ok ? C.contained : state.local ? C.text : C.miss,
+      `contained ${ms(r.applied.containment_latency_ns, 1)} ms after injection` + (ok || state.local ? "" : " (misses after)"), 1);
+    // At full-run scale these misses sit behind the two markers, so say how many there were.
+    const c = r.meta.host_summary && r.meta.host_summary.controller;
+    if (c && c.post_injection && c.post_containment) {
+      const n = c.post_injection.misses - c.post_containment.misses;
+      if (n > 0) {
+        g.fillStyle = C.miss;
+        const label = `${n} missed before containment`;
+        g.fillText(label, Math.min(X(r.applied.t_ns) + 6, w - R - g.measureText(label).width), Tp + 14);
+      }
+    }
   } else if (r.detect) {
     marker(r.detect.t_ns, C.rogue, `runaway detected +${ms(r.detect.detection_latency_ns, 1)} ms, not contained`, 1);
   }
 
+  const cx = X(Math.min(state.t * 1e6, T));
   g.strokeStyle = C.text; g.globalAlpha = 0.5;
-  g.beginPath(); g.moveTo(X(state.t * 1e6), Tp); g.lineTo(X(state.t * 1e6), h - B); g.stroke();
+  g.beginPath(); g.moveTo(cx, Tp); g.lineTo(cx, h - B); g.stroke();
   g.globalAlpha = 1;
 }
 
@@ -270,7 +306,7 @@ function drawLanes() {
     if (run.cfg) xMax = Math.max(xMax, run.cfg.stop_line_m + 1.5);
   }
   for (const run of state.lanes) {
-    if (!run._cv || !run.cfg) continue;
+    if (!run._cv) continue;
     const { g, w, h } = setupCanvas(run._cv);
     const X = (x) => 10 + (x / xMax) * (w - 20);
     g.fillStyle = C.line;
@@ -333,24 +369,26 @@ function renderProof() {
   const stat = (k, v, vs, lim, cls = "") => box.append(el("div", { class: "stat" },
     el("div", { class: "k", text: k }), (() => { const d = el("div", { class: "v " + cls }); d.innerHTML = v; return d; })(),
     vs ? el("div", { class: "vs", text: vs }) : "", el("div", { class: "lim", text: lim })));
-  const n = (s) => (s ? `n = ${s.n} runs` : "n = 0");
+  const n = (...s) => `n = ${s.map((x) => x.n).join(" + ")} runs`;
+  const ref = state.index.runs.find((r) => r.mode === "warden" && r.verified);
+  const cfg = ref ? ref.config : null;
   if (U && W) {
     const greenOk = W.post_containment_miss_rate && W.post_containment_miss_rate.max === 0;
-    stat("Controller misses after injection", `<span class="c-miss">${pct(U.post_injection_miss_rate.mean)}</span> <small>uncontained</small>`,
+    stat("Controller misses after injection", `<span class="c-miss">${pct(U.post_injection_miss_rate.mean)}</span><small> uncontained</small>`,
       `${pct(W.post_injection_miss_rate.mean)} with warden · ${pct(W.post_containment_miss_rate.mean)} after containment`,
-      `${n(U)} + ${n(W)} · worst ${pct(W.post_injection_miss_rate.max)} warden · virtualized target`, "");
+      `${n(U, W)} · worst ${pct(W.post_injection_miss_rate.max)} warden · virtualized target`, "");
     if (greenOk) box.lastChild.querySelector(".vs").classList.add("c-contained");
   }
-  if (W) stat("Worst controller lateness, warden", `${ms(W.worst_lateness_ns.max)} <small>ms</small>`,
+  if (W) stat("Worst controller lateness, warden", `${ms(W.worst_lateness_ns.max)}<small> ms</small>`,
     `mean of per-run worst ${ms(W.worst_lateness_ns.mean)} ms`, `limit 0 ms (negative = finished before deadline) · ${n(W)}`,
     W.worst_lateness_ns.max <= 0 ? "c-nominal" : "c-miss");
-  if (W) stat("Detection latency", `${ms(W.detection_latency_ns.mean, 1)} <small>ms</small>`,
-    `worst ${ms(W.detection_latency_ns.max, 1)} ms`, `floor: 3 windows of 10 ms · ${n(W)}`, "c-rogue");
-  if (W) stat("Containment latency", `${ms(W.containment_latency_ns.mean, 1)} <small>ms</small>`,
-    `worst ${ms(W.containment_latency_ns.max, 1)} ms, injection to readback`, `controller deadline 10 ms · ${n(W)}`,
+  if (W) stat("Detection latency", `${ms(W.detection_latency_ns.mean, 1)}<small> ms</small>`,
+    `worst ${ms(W.detection_latency_ns.max, 1)} ms`, `floor: ${cfg.detect_windows} windows of ${ms(cfg.window_ns, 0)} ms · ${n(W)}`, "c-rogue");
+  if (W) stat("Containment latency", `${ms(W.containment_latency_ns.mean, 1)}<small> ms</small>`,
+    `worst ${ms(W.containment_latency_ns.max, 1)} ms, injection to readback`, `controller deadline ${ms(cfg.deadline_ns, 0)} ms · ${n(W)}`,
     containedVerifiedMode(W) ? "c-contained" : "");
-  if (B && N) stat("Perception p99 latency", `${ms(B.perception_p99_ns.mean)} <small>ms normal</small>`,
-    `${ms(N.perception_p99_ns.mean)} ms when demoted below the controller`, `why not just lower its priority? · ${n(B)} + ${n(N)}`, "");
+  if (B && N) stat("Perception p99 latency", `${ms(B.perception_p99_ns.mean)}<small> ms normal</small>`,
+    `${ms(N.perception_p99_ns.mean)} ms when demoted below the controller`, `why not just lower its priority? · ${n(B, N)}`, "");
 }
 const containedVerifiedMode = (W) => W.post_containment_miss_rate && W.post_containment_miss_rate.max === 0;
 
@@ -382,8 +420,9 @@ function renderLog() {
   $("logRun").textContent = r.meta.run_id;
   const box = $("eventLog");
   box.replaceChildren();
-  const line = (t, txt, cls = "") => box.append(el("div", { class: cls }, el("span", { class: "t", text: (t / 1e9).toFixed(4) + "s" }), txt));
-  const firstSkip = r.bug ? r.cycles.find((c) => c.missed_releases > 0 || c.deadline_miss) : null;
+  const rows = [];
+  const line = (t, txt, cls = "") => rows.push([t, el("div", { class: cls }, el("span", { class: "t", text: (t / 1e9).toFixed(4) + "s" }), txt)]);
+  const firstSkip = r.bug ? r.cycles.find((c) => c.release_ns + r.cfg.deadline_ns > r.bug.t_ns && (c.missed_releases > 0 || c.deadline_miss)) : null;
   for (const e of r.events) {
     switch (e.event) {
       case "run_started": line(0, `run_started mode=${e.mode} ${e.target_info.sysname} ${e.target_info.release} ${e.target_info.machine} num_cpu=${e.target_info.num_cpu} clock_res=${e.target_info.clock_res_ns}ns`); break;
@@ -402,9 +441,14 @@ function renderLog() {
     }
     if (firstSkip && e.event === "bug_injected") {
       const t = firstSkip.release_ns - firstSkip.missed_releases * r.cfg.period_ns;
-      line(t, `first missed controller release`, "c-miss");
+      line(t, "first missed controller release (scheduled time)", "c-miss");
     }
   }
+  // Threads start before t = 0 (the first release); keep run_started on top, then order by time.
+  const top = r.events[0].event === "run_started" ? rows.splice(0, 1) : [];
+  rows.sort((a, b) => a[0] - b[0]);
+  rows.unshift(...top);
+  box.append(...rows.map((x) => x[1]));
 }
 
 function renderTable() {
@@ -413,8 +457,11 @@ function renderTable() {
   const head = ["mode", "run", "status", "releases", "misses", "after inj.", "after cont.", "worst late ms", "detect ms", "contain ms", "perc p99 ms", "overshoot m"];
   t.append(el("thead", {}, el("tr", {}, ...head.map((h) => el("th", { text: h })))));
   const body = el("tbody");
-  for (const mode of MODES) {
-    for (const r of state.index.runs.filter((x) => x.mode === mode)) {
+  // Files too damaged to have a mode still get a row: a bad run is shown, never hidden.
+  const groups = MODES.map((m) => [m, state.index.runs.filter((x) => x.mode === m)]);
+  groups.push(["?", state.index.runs.filter((x) => !MODES.includes(x.mode))]);
+  for (const [mode, runs] of groups) {
+    for (const r of runs) {
       const s = r.host_summary;
       const c = s ? s.controller : null, w = s ? s.warden : null;
       const pill = el("span", { class: "pill " + (r.verified ? "ok" : "bad"), text: r.verified ? "verified" : r.status === "incomplete" ? "run incomplete" : r.status });
@@ -427,9 +474,22 @@ function renderTable() {
         w && w.containment_latency_ns >= 0 ? ms(w.containment_latency_ns, 1) : "-",
         s && s.perception.burst_latency_ns ? ms(s.perception.burst_latency_ns.p99) : "-",
         s && s.robot && s.robot.braked ? fmtSigned(s.robot.overshoot_m) : "-"];
-      const tr = el("tr", { class: state.sel && state.sel.meta.file === r.file ? "sel" : "" }, ...cells.map((v) => el("td", {}, v)));
-      tr.addEventListener("click", () => { $("runSelect").value = r.file; select(r); });
+      const tr = el("tr", { class: "run" + (state.sel && state.sel.meta.file === r.file ? " sel" : ""), tabindex: "0" },
+        ...cells.map((v) => el("td", {}, v instanceof Node ? v : String(v))));
+      const open = () => { $("runSelect").value = r.file; select(r); };
+      tr.addEventListener("click", open);
+      tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
       body.append(tr);
+    }
+    const a = state.index.by_mode[mode];
+    if (!a) continue;
+    for (const k of ["mean", "worst"]) {
+      const f = (st, fmt) => (st ? fmt(st[k]) : "-");
+      const ms2 = (v) => ms(v), ms1 = (v) => ms(v, 1);
+      body.append(el("tr", { class: "agg" }, ...[mode, k, `n = ${a.n}`, "",
+        f(a.misses, (v) => String(Math.round(v * 10) / 10)), f(a.post_injection_miss_rate, (v) => pct(v)), f(a.post_containment_miss_rate, (v) => pct(v)),
+        f(a.worst_lateness_ns, ms2), f(a.detection_latency_ns, ms1), f(a.containment_latency_ns, ms1),
+        f(a.perception_p99_ns, ms2), f(a.overshoot_m, (v) => fmtSigned(v))].map((v) => el("td", { text: v }))));
     }
   }
   t.append(body);
@@ -437,7 +497,9 @@ function renderTable() {
 
 function renderAll() {
   const r = state.sel;
-  $("scrub").max = String(Math.round((r.cfg ? r.cfg.duration_ns : 8e9) / 1e6 + 200));
+  // Run past the end by the time a robot that braked on the last cycle needs to stop.
+  const stopS = r.cfg.cruise_mps / r.cfg.brake_mps2;
+  $("scrub").max = String(Math.ceil(r.cfg.duration_ns / 1e7 + stopS * 100 + 10) * 10);
   renderHeader();
   buildLanes();
   renderSporadic();
@@ -447,9 +509,24 @@ function renderAll() {
 }
 
 // ---------- local drag and drop ----------
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+async function sha256Hex(bytes) {
+  const buf = await crypto.subtle.digest("SHA-256", bytes);
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function openLocal(f) {
+  const seq = ++selectSeq;
+  const bytes = await f.arrayBuffer();
+  const events = parseJsonl(new TextDecoder().decode(bytes));
+  const first = events[0];
+  if (!first || first.event !== "run_started" || !first.config) throw new Error("the first line is not a run_started event");
+  const meta = { file: f.name, run_id: first.run_id, mode: first.mode, sha256: "", status: "local", verified: false, problems: [] };
+  const run = derive(events, meta);
+  const sha = await sha256Hex(bytes);
+  if (seq !== selectSeq) return;
+  state.local = { sha };
+  state.sel = run;
+  state.lanes = [run];
+  renderAll();
 }
 function setupDrop() {
   const d = $("drop");
@@ -461,17 +538,11 @@ function setupDrop() {
     e.preventDefault(); depth = 0; d.hidden = true;
     const f = e.dataTransfer.files[0];
     if (!f) return;
-    const text = await f.text();
-    let events;
-    try { events = parseJsonl(text); } catch (err) { alert("Not a JSONL file: " + err.message); return; }
-    const first = events[0] || {};
-    const meta = { file: f.name, run_id: first.run_id || f.name, mode: first.mode || "?", sha256: "", status: "local", verified: false, problems: [] };
-    const run = derive(events, meta);
-    state.local = { sha: await sha256Hex(text) };
-    state.sel = run;
-    state.lanes = [run];
-    renderAll();
-    state.local = { sha: state.local.sha };
+    try {
+      await openLocal(f);
+    } catch (err) {
+      showBanner(`${f.name} is not a ThreadWarden run: ${err.message}. Nothing was loaded.`);
+    }
   });
 }
 

@@ -1,4 +1,5 @@
-# Publishes the static dashboard (dashboard/, including dashboard/data copied from data/runs) to GitHub Pages.
+# Tests the verifier, re-verifies every run, then publishes the static dashboard
+# (dashboard/, including dashboard/data copied from data/runs) to GitHub Pages.
 name: pages
 
 on:
@@ -16,19 +17,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pytest
+      - run: python -m pytest -q tests
+      - name: Recompute every metric from the raw events
+        run: |
+          for d in data/runs data/qa_runs data/load_test; do python tools/import_runs.py "$d"; done
+          git diff --exit-code -- data
+      - name: Check the dashboard data matches the verified runs
+        run: |
+          for f in data/runs/*.jsonl data/runs/index.json; do cmp "$f" "dashboard/data/$(basename "$f")"; done
+          node --check dashboard/app.js
+
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Check the dashboard data matches the verified runs
-        run: |
-          for f in data/runs/*.jsonl data/runs/index.json; do cmp "$f" "dashboard/data/$(basename "$f")"; done
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dashboard
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

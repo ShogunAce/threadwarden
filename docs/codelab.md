@@ -42,7 +42,7 @@ Careful in PowerShell: `-N '""'` sets a passphrase of two quote characters. Use 
 
 ```bash
 cp /mnt/c/Users/<you>/qnxvm/tw_ed25519 ~/.ssh/ && chmod 600 ~/.ssh/tw_ed25519
-bash scripts/run_qemu.sh start          # prints "accel: KVM"
+bash scripts/run_qemu.sh start          # prints "accel: KVM"; set VM_DIR=... first if your image is not in <user>/qnxvm/tw_qemu
 ssh -i ~/.ssh/tw_ed25519 -p 2222 root@localhost "uname -a; pidin info"
 ```
 
@@ -52,6 +52,28 @@ CPU:X86_64 Release:8.0.0  FreeMem:861MB/1023MB ...
 Processor1: 10815026 AMD I86 F25M80S0 1996MHz FPU
 ... (4 processors)
 ```
+
+The project scripts use an ssh alias named `qnx`. Create it once:
+
+```bash
+cat > ~/.ssh/config.tw <<'CFG'
+Host qnx
+  HostName localhost
+  Port 2222
+  User root
+  IdentityFile ~/.ssh/tw_ed25519
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+  LogLevel ERROR
+  BatchMode yes
+CFG
+touch ~/.ssh/config && chmod 600 ~/.ssh/config
+grep -q 'Include config.tw' ~/.ssh/config || sed -i '1i Include config.tw' ~/.ssh/config
+[ -s ~/.ssh/config ] || echo 'Include config.tw' > ~/.ssh/config
+ssh qnx uname -a                        # must print "QNX threadwarden 8.0.0 ..."
+```
+
+Host key checking is off because this is a throwaway VM on localhost. Do not copy that setting for a real target.
 
 ### 0.5 Hello, QNX
 
@@ -111,7 +133,29 @@ bash scripts/run_suite.sh 5          # 5 reps x 5 modes, interleaved, into data/
 ```
 
 ```powershell
-python -m pytest -q tests            # 17 passed
+python -m pytest -q tests            # 25 passed
 python tools/import_runs.py          # 25/25 runs verified; wrote data/runs/index.json
 python tools/results_table.py
+```
+
+## Step 4: See it on the dashboard
+
+```powershell
+scripts\publish_dashboard.ps1                      # verify, then copy data/runs into dashboard/data
+python -m http.server 8765 --directory dashboard   # open http://localhost:8765
+```
+
+Pick an `uncontained` run and press Play, then a `warden` run. To look at one of your own runs from step 2, drop its JSONL file on the page: it is shown as recorded and marked "not host-verified".
+
+To convince yourself the verifier is real, copy a run to another folder, change one number in its last line, and run `python tools/import_runs.py <folder>`: it reports `MISMATCH` and names the field.
+
+## Step 5: Break it on purpose
+
+Try these on the target (`ssh qnx`, then `cd /data/home/root`). ThreadWarden refuses settings that could not give a meaningful run:
+
+```
+# ./threadwarden --mode=warden --duration-s=4 --inject-s=9
+threadwarden: injection time must fall inside the run: Invalid argument
+# ./threadwarden --mode=warden --ss-budget-ms=20
+threadwarden: invalid sporadic parameters: Invalid argument
 ```

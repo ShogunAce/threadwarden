@@ -1,0 +1,4362 @@
+{
+ "schema_version": 1,
+ "runs": [
+  {
+   "file": "20261215T071328Z_baseline_r1.jsonl",
+   "sha256": "a956b29fe24fef843f2c6662c543706f5e32c5d46c76825dfe115eb340400313",
+   "bytes": 674465,
+   "run_id": "20261215T071328Z_baseline_r1",
+   "mode": "baseline",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -6124523,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 539106,
+      "avg": 1351088.4,
+      "p50": 1630296,
+      "p95": 2062317,
+      "p99": 2318690,
+      "max": 2748835
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 801,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": null,
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 801,
+      "min": 1495229,
+      "avg": 1751134.6,
+      "p50": 1718541,
+      "p95": 2036287,
+      "p99": 2242366,
+      "max": 2568910
+     },
+     "util_mean_pre_injection": 0.108285,
+     "util_mean_post_injection": null
+    },
+    "warden": {
+     "injected_ns": -1,
+     "detected_ns": -1,
+     "detection_latency_ns": -1,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.501759,
+     "overshoot_m": -0.1482410000000005,
+     "min_distance_to_line_m": 0.1482410000000005,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_baseline_r2.jsonl",
+   "sha256": "7d838c9ea47e3a9e3a586c8eab27eed5e5e874a5425907b2b6f399704ac3716f",
+   "bytes": 674749,
+   "run_id": "20261215T071328Z_baseline_r2",
+   "mode": "baseline",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -5631934,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 980058,
+      "avg": 1751534.3,
+      "p50": 2056343,
+      "p95": 2476337,
+      "p99": 2748840,
+      "max": 3361935
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 801,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": null,
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 801,
+      "min": 1940502,
+      "avg": 2164287.7,
+      "p50": 2124713,
+      "p95": 2466846,
+      "p99": 2634975,
+      "max": 3270309
+     },
+     "util_mean_pre_injection": 0.107496,
+     "util_mean_post_injection": null
+    },
+    "warden": {
+     "injected_ns": -1,
+     "detected_ns": -1,
+     "detection_latency_ns": -1,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.504068,
+     "overshoot_m": -0.14593200000000017,
+     "min_distance_to_line_m": 0.14593200000000017,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_baseline_r3.jsonl",
+   "sha256": "634a57e89326d037eb646e389ed23c2a3f11c1569f82074dbd72c9fadf7d03fb",
+   "bytes": 674442,
+   "run_id": "20261215T071328Z_baseline_r3",
+   "mode": "baseline",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -7029694,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 261198,
+      "avg": 1021247.9,
+      "p50": 1367763,
+      "p95": 1579538,
+      "p99": 1678024,
+      "max": 1928098
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 801,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": null,
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 801,
+      "min": 1245054,
+      "avg": 1427471.9,
+      "p50": 1411305,
+      "p95": 1572257,
+      "p99": 1688488,
+      "max": 1934060
+     },
+     "util_mean_pre_injection": 0.105205,
+     "util_mean_post_injection": null
+    },
+    "warden": {
+     "injected_ns": -1,
+     "detected_ns": -1,
+     "detection_latency_ns": -1,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.50293,
+     "overshoot_m": -0.14707000000000114,
+     "min_distance_to_line_m": 0.14707000000000114,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_baseline_r4.jsonl",
+   "sha256": "296dcb6ff2886dd26ad2506c7d768793dc6acc1e815d51f4db649a6e7acb5df4",
+   "bytes": 674722,
+   "run_id": "20261215T071328Z_baseline_r4",
+   "mode": "baseline",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -6101408,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 895446,
+      "avg": 1589064.2,
+      "p50": 1961927,
+      "p95": 2193028,
+      "p99": 2312164,
+      "max": 2800797
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 801,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": null,
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 801,
+      "min": 1899510,
+      "avg": 2058821.2,
+      "p50": 2043258,
+      "p95": 2200635,
+      "p99": 2295309,
+      "max": 2851797
+     },
+     "util_mean_pre_injection": 0.104567,
+     "util_mean_post_injection": null
+    },
+    "warden": {
+     "injected_ns": -1,
+     "detected_ns": -1,
+     "detection_latency_ns": -1,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.504425,
+     "overshoot_m": -0.1455750000000009,
+     "min_distance_to_line_m": 0.1455750000000009,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_baseline_r5.jsonl",
+   "sha256": "59c1d9a019bde7a2db38c2b6bc446c68928197bf438661d56f28e90b84f53c7a",
+   "bytes": 674424,
+   "run_id": "20261215T071328Z_baseline_r5",
+   "mode": "baseline",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -6019836,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 263941,
+      "avg": 1003804.2,
+      "p50": 1361103,
+      "p95": 1550772,
+      "p99": 1729134,
+      "max": 2885894
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 801,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": null,
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 801,
+      "min": 1277218,
+      "avg": 1422989.6,
+      "p50": 1406371,
+      "p95": 1559548,
+      "p99": 1741202,
+      "max": 2633576
+     },
+     "util_mean_pre_injection": 0.104647,
+     "util_mean_post_injection": null
+    },
+    "warden": {
+     "injected_ns": -1,
+     "detected_ns": -1,
+     "detection_latency_ns": -1,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.5008,
+     "overshoot_m": -0.14920000000000044,
+     "min_distance_to_line_m": 0.14920000000000044,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_naive_demote_r1.jsonl",
+   "sha256": "dd16cbbb8dbc9c42832b0216c2f80f16474b746aa7346585047a8387695c1098",
+   "bytes": 583166,
+   "run_id": "20261215T071328Z_naive_demote_r1",
+   "mode": "naive_demote",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -4511346,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 576627,
+      "avg": 797493.4,
+      "p50": 758862,
+      "p95": 1079625,
+      "p99": 1365624,
+      "max": 4467109
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000789899,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 2697235,
+      "avg": 2971355.4,
+      "p50": 2934348,
+      "p95": 3365488,
+      "p99": 3649752,
+      "max": 4340401
+     },
+     "util_mean_pre_injection": 0.103271,
+     "util_mean_post_injection": 0.876594
+    },
+    "warden": {
+     "injected_ns": 3000789899,
+     "detected_ns": 3030771474,
+     "detection_latency_ns": 29981575,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.501253,
+     "overshoot_m": -0.14874700000000018,
+     "min_distance_to_line_m": 0.14874700000000018,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 30,
+    "sched_curpriority": 30
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 30,
+      "sched_curpriority": 30
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_naive_demote_r2.jsonl",
+   "sha256": "370f888f9329cb0c20e35908b00e3f27996df23e77aefec7c5a1cecbc005ce57",
+   "bytes": 583113,
+   "run_id": "20261215T071328Z_naive_demote_r2",
+   "mode": "naive_demote",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -734818,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 324177,
+      "avg": 557353.1,
+      "p50": 493592,
+      "p95": 772078,
+      "p99": 2864594,
+      "max": 7557978
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000621972,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 2316846,
+      "avg": 2599032.7,
+      "p50": 2579869,
+      "p95": 2730530,
+      "p99": 2988123,
+      "max": 3286848
+     },
+     "util_mean_pre_injection": 0.101113,
+     "util_mean_post_injection": 0.867865
+    },
+    "warden": {
+     "injected_ns": 3000621972,
+     "detected_ns": 3030447279,
+     "detection_latency_ns": 29825307,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.500701,
+     "overshoot_m": -0.14929900000000096,
+     "min_distance_to_line_m": 0.14929900000000096,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 30,
+    "sched_curpriority": 30
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 30,
+      "sched_curpriority": 30
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_naive_demote_r3.jsonl",
+   "sha256": "a5f3a4dd433b0f1c1d4b1cdda810f5a056fae8d58a6d2d6fb42dca41e2d438a6",
+   "bytes": 583082,
+   "run_id": "20261215T071328Z_naive_demote_r3",
+   "mode": "naive_demote",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -6749089,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 297621,
+      "avg": 442555.3,
+      "p50": 428141,
+      "p95": 597284,
+      "p99": 719207,
+      "max": 1140276
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3001657669,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 2434100,
+      "avg": 2586463.7,
+      "p50": 2571055,
+      "p95": 2724746,
+      "p99": 2825487,
+      "max": 3216006
+     },
+     "util_mean_pre_injection": 0.101369,
+     "util_mean_post_injection": 0.881466
+    },
+    "warden": {
+     "injected_ns": 3001657669,
+     "detected_ns": 3030415012,
+     "detection_latency_ns": 28757343,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.500986,
+     "overshoot_m": -0.1490140000000011,
+     "min_distance_to_line_m": 0.1490140000000011,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 30,
+    "sched_curpriority": 30
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 30,
+      "sched_curpriority": 30
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_naive_demote_r4.jsonl",
+   "sha256": "bad9bf7764412a8d74cb163e67042b73d265b9ff35f7847d86096443a255b3b8",
+   "bytes": 583121,
+   "run_id": "20261215T071328Z_naive_demote_r4",
+   "mode": "naive_demote",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -6630302,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 711463,
+      "avg": 855549.0,
+      "p50": 841655,
+      "p95": 1010858,
+      "p99": 1283139,
+      "max": 2042081
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000950976,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 2830268,
+      "avg": 2987018.8,
+      "p50": 2973912,
+      "p95": 3116745,
+      "p99": 3288306,
+      "max": 3634181
+     },
+     "util_mean_pre_injection": 0.1009,
+     "util_mean_post_injection": 0.880881
+    },
+    "warden": {
+     "injected_ns": 3000950976,
+     "detected_ns": 3030844306,
+     "detection_latency_ns": 29893330,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.501472,
+     "overshoot_m": -0.14852800000000066,
+     "min_distance_to_line_m": 0.14852800000000066,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 30,
+    "sched_curpriority": 30
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 30,
+      "sched_curpriority": 30
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_naive_demote_r5.jsonl",
+   "sha256": "9281a4723bc6ede2eef2621976c5ba8d9f73cb9bca953aa83a3b58ada635b290",
+   "bytes": 583153,
+   "run_id": "20261215T071328Z_naive_demote_r5",
+   "mode": "naive_demote",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -6857715,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 714592,
+      "avg": 858184.8,
+      "p50": 846544,
+      "p95": 1032828,
+      "p99": 1250139,
+      "max": 1740470
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000893874,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 2823367,
+      "avg": 2968800.3,
+      "p50": 2958070,
+      "p95": 3102326,
+      "p99": 3156666,
+      "max": 3363910
+     },
+     "util_mean_pre_injection": 0.101132,
+     "util_mean_post_injection": 0.880237
+    },
+    "warden": {
+     "injected_ns": 3000893874,
+     "detected_ns": 3030836052,
+     "detection_latency_ns": 29942178,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.501599,
+     "overshoot_m": -0.14840099999999978,
+     "min_distance_to_line_m": 0.14840099999999978,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 30,
+    "sched_curpriority": 30
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 30,
+      "sched_curpriority": 30
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_sporadic_static_r1.jsonl",
+   "sha256": "c7d9aea532518e6a11e9f82972474aeb2b5d39dba3c030cc8540874b663d5ce5",
+   "bytes": 597991,
+   "run_id": "20261215T071328Z_sporadic_static_r1",
+   "mode": "sporadic_static",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -3340507,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 325884,
+      "avg": 1335106.7,
+      "p50": 655253,
+      "p95": 4409605,
+      "p99": 4565455,
+      "max": 5632048
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000846920,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1524868,
+      "avg": 1752803.4,
+      "p50": 1722998,
+      "p95": 1966019,
+      "p99": 2212113,
+      "max": 2570688
+     },
+     "util_mean_pre_injection": 0.112333,
+     "util_mean_post_injection": 0.85999
+    },
+    "warden": {
+     "injected_ns": 3000846920,
+     "detected_ns": 3030506308,
+     "detection_latency_ns": 29659388,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.500828,
+     "overshoot_m": -0.14917200000000008,
+     "min_distance_to_line_m": 0.14917200000000008,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 5,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_SPORADIC",
+      "sched_priority": 50,
+      "sched_curpriority": 50,
+      "sched_ss_low_priority": 5,
+      "sched_ss_max_repl": 5,
+      "sched_ss_init_budget_ns": 3000000,
+      "sched_ss_repl_period_ns": 10000000
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_sporadic_static_r2.jsonl",
+   "sha256": "e2191540661f57453599345fa43508c434b0f28e98b82b229da3fad7a436c569",
+   "bytes": 597435,
+   "run_id": "20261215T071328Z_sporadic_static_r2",
+   "mode": "sporadic_static",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 799,
+     "late_executions": 1,
+     "missed_releases": 2,
+     "misses": 3,
+     "miss_rate": 0.003745,
+     "worst_lateness_ns": 278650,
+     "max_consecutive_misses": 1,
+     "jitter_ns": {
+      "n": 799,
+      "min": 13765,
+      "avg": 1934618.7,
+      "p50": 1192595,
+      "p95": 4978455,
+      "p99": 6776748,
+      "max": 8480420
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3001082886,
+      "releases": 501,
+      "misses": 3,
+      "miss_rate": 0.005988
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1985007,
+      "avg": 2259377.9,
+      "p50": 2226568,
+      "p95": 2509992,
+      "p99": 2913014,
+      "max": 3278838
+     },
+     "util_mean_pre_injection": 0.112862,
+     "util_mean_post_injection": 0.848963
+    },
+    "warden": {
+     "injected_ns": 3001082886,
+     "detected_ns": 3030959830,
+     "detection_latency_ns": 29876944,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.501732,
+     "overshoot_m": -0.14826799999999984,
+     "min_distance_to_line_m": 0.14826799999999984,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 5,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_SPORADIC",
+      "sched_priority": 50,
+      "sched_curpriority": 50,
+      "sched_ss_low_priority": 5,
+      "sched_ss_max_repl": 5,
+      "sched_ss_init_budget_ns": 3000000,
+      "sched_ss_repl_period_ns": 10000000
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_sporadic_static_r3.jsonl",
+   "sha256": "c86c7a4ff1b5bb85b7f3ad0c135e512fdb1f1c47f012ebf0ef551de1c38c7802",
+   "bytes": 598024,
+   "run_id": "20261215T071328Z_sporadic_static_r3",
+   "mode": "sporadic_static",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -32322,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 33413,
+      "avg": 1427317.9,
+      "p50": 700845,
+      "p95": 4507554,
+      "p99": 4680263,
+      "max": 5074812
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000601670,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1565817,
+      "avg": 1773776.5,
+      "p50": 1772187,
+      "p95": 1932785,
+      "p99": 2034190,
+      "max": 2294606
+     },
+     "util_mean_pre_injection": 0.110677,
+     "util_mean_post_injection": 0.855392
+    },
+    "warden": {
+     "injected_ns": 3000601670,
+     "detected_ns": 3030519940,
+     "detection_latency_ns": 29918270,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.501029,
+     "overshoot_m": -0.14897099999999952,
+     "min_distance_to_line_m": 0.14897099999999952,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 5,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_SPORADIC",
+      "sched_priority": 50,
+      "sched_curpriority": 50,
+      "sched_ss_low_priority": 5,
+      "sched_ss_max_repl": 5,
+      "sched_ss_init_budget_ns": 3000000,
+      "sched_ss_repl_period_ns": 10000000
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_sporadic_static_r4.jsonl",
+   "sha256": "362bf7b70871ca8e6ed781302064fb959fe7cdd4d56139c548e2ee4b82a5de1c",
+   "bytes": 598022,
+   "run_id": "20261215T071328Z_sporadic_static_r4",
+   "mode": "sporadic_static",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -1845620,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 99082,
+      "avg": 1162344.8,
+      "p50": 469594,
+      "p95": 4201692,
+      "p99": 4432865,
+      "max": 7141298
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000429543,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1248732,
+      "avg": 1559399.2,
+      "p50": 1500955,
+      "p95": 1831786,
+      "p99": 2453530,
+      "max": 6893835
+     },
+     "util_mean_pre_injection": 0.112927,
+     "util_mean_post_injection": 0.859502
+    },
+    "warden": {
+     "injected_ns": 3000429543,
+     "detected_ns": 3030505667,
+     "detection_latency_ns": 30076124,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.500467,
+     "overshoot_m": -0.14953299999999992,
+     "min_distance_to_line_m": 0.14953299999999992,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 5,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_SPORADIC",
+      "sched_priority": 50,
+      "sched_curpriority": 50,
+      "sched_ss_low_priority": 5,
+      "sched_ss_max_repl": 5,
+      "sched_ss_init_budget_ns": 3000000,
+      "sched_ss_repl_period_ns": 10000000
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_sporadic_static_r5.jsonl",
+   "sha256": "50be42b42b1717541a2d87db94d400aab7d3b3dfcea29aa0d18f996ab763aebb",
+   "bytes": 598019,
+   "run_id": "20261215T071328Z_sporadic_static_r5",
+   "mode": "sporadic_static",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 801,
+     "late_executions": 0,
+     "missed_releases": 0,
+     "misses": 0,
+     "miss_rate": 0.0,
+     "worst_lateness_ns": -429110,
+     "max_consecutive_misses": 0,
+     "jitter_ns": {
+      "n": 801,
+      "min": 349503,
+      "avg": 1347556.1,
+      "p50": 628616,
+      "p95": 4432974,
+      "p99": 4570631,
+      "max": 8556416
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000510539,
+      "releases": 501,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1476701,
+      "avg": 1711241.1,
+      "p50": 1681328,
+      "p95": 1835728,
+      "p99": 1949791,
+      "max": 8462657
+     },
+     "util_mean_pre_injection": 0.110332,
+     "util_mean_post_injection": 0.859676
+    },
+    "warden": {
+     "injected_ns": 3000510539,
+     "detected_ns": 3030445315,
+     "detection_latency_ns": 29934776,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.500771,
+     "overshoot_m": -0.14922900000000006,
+     "min_distance_to_line_m": 0.14922900000000006,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 5,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_SPORADIC",
+      "sched_priority": 50,
+      "sched_curpriority": 50,
+      "sched_ss_low_priority": 5,
+      "sched_ss_max_repl": 5,
+      "sched_ss_init_budget_ns": 3000000,
+      "sched_ss_repl_period_ns": 10000000
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_uncontained_r1.jsonl",
+   "sha256": "73e515baa2cbfdff7e326f7e32835a27966a7fac47092e831c365c8bb7453def",
+   "bytes": 396551,
+   "run_id": "20261215T071328Z_uncontained_r1",
+   "mode": "uncontained",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 301,
+     "late_executions": 0,
+     "missed_releases": 500,
+     "misses": 500,
+     "miss_rate": 0.62422,
+     "worst_lateness_ns": -6343025,
+     "max_consecutive_misses": 500,
+     "jitter_ns": {
+      "n": 301,
+      "min": 549586,
+      "avg": 1241478.9,
+      "p50": 1297410,
+      "p95": 1972428,
+      "p99": 2299679,
+      "max": 2652828
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000749971,
+      "releases": 501,
+      "misses": 500,
+      "miss_rate": 0.998004
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1488944,
+      "avg": 1728568.4,
+      "p50": 1685915,
+      "p95": 2019382,
+      "p99": 2330503,
+      "max": 2607195
+     },
+     "util_mean_pre_injection": 0.108166,
+     "util_mean_post_injection": 0.998977
+    },
+    "warden": {
+     "injected_ns": 3000749971,
+     "detected_ns": 3030539186,
+     "detection_latency_ns": 29789215,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 16.50138,
+     "overshoot_m": 7.851380000000001,
+     "min_distance_to_line_m": -7.851380000000001,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_uncontained_r2.jsonl",
+   "sha256": "1b57eacae2cb349905efc75f30a4ff37e36fba9b828eb94726f01c74f579a65c",
+   "bytes": 396705,
+   "run_id": "20261215T071328Z_uncontained_r2",
+   "mode": "uncontained",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 301,
+     "late_executions": 0,
+     "missed_releases": 500,
+     "misses": 500,
+     "miss_rate": 0.62422,
+     "worst_lateness_ns": -6191209,
+     "max_consecutive_misses": 500,
+     "jitter_ns": {
+      "n": 301,
+      "min": 1026406,
+      "avg": 1791397.0,
+      "p50": 2104159,
+      "p95": 2273496,
+      "p99": 2474437,
+      "max": 2805175
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3001229959,
+      "releases": 501,
+      "misses": 500,
+      "miss_rate": 0.998004
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 2001471,
+      "avg": 2140593.9,
+      "p50": 2127252,
+      "p95": 2254531,
+      "p99": 2432090,
+      "max": 2761325
+     },
+     "util_mean_pre_injection": 0.104653,
+     "util_mean_post_injection": 0.999035
+    },
+    "warden": {
+     "injected_ns": 3001229959,
+     "detected_ns": 3031043172,
+     "detection_latency_ns": 29813213,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 16.502663,
+     "overshoot_m": 7.852662999999998,
+     "min_distance_to_line_m": -7.852662999999998,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_uncontained_r3.jsonl",
+   "sha256": "0fcdbdf63909e0119d7aa39923d11cdfd242d1b28437217a53c06c6951288fad",
+   "bytes": 396718,
+   "run_id": "20261215T071328Z_uncontained_r3",
+   "mode": "uncontained",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 301,
+     "late_executions": 0,
+     "missed_releases": 500,
+     "misses": 500,
+     "miss_rate": 0.62422,
+     "worst_lateness_ns": -6199483,
+     "max_consecutive_misses": 500,
+     "jitter_ns": {
+      "n": 301,
+      "min": 1124512,
+      "avg": 1799712.2,
+      "p50": 2174152,
+      "p95": 2363616,
+      "p99": 2492329,
+      "max": 3723579
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3001207424,
+      "releases": 501,
+      "misses": 500,
+      "miss_rate": 0.998004
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 2074709,
+      "avg": 2241572.7,
+      "p50": 2229613,
+      "p95": 2368835,
+      "p99": 2473649,
+      "max": 2755399
+     },
+     "util_mean_pre_injection": 0.104191,
+     "util_mean_post_injection": 0.999241
+    },
+    "warden": {
+     "injected_ns": 3001207424,
+     "detected_ns": 3031155115,
+     "detection_latency_ns": 29947691,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 16.507447,
+     "overshoot_m": 7.857446999999999,
+     "min_distance_to_line_m": -7.857446999999999,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_uncontained_r4.jsonl",
+   "sha256": "01727a7e1215dc7e382d84a0c35e40ffb2de04059b3c504ff7c8675a5de75cbd",
+   "bytes": 396535,
+   "run_id": "20261215T071328Z_uncontained_r4",
+   "mode": "uncontained",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 301,
+     "late_executions": 0,
+     "missed_releases": 500,
+     "misses": 500,
+     "miss_rate": 0.62422,
+     "worst_lateness_ns": -6688446,
+     "max_consecutive_misses": 500,
+     "jitter_ns": {
+      "n": 301,
+      "min": 687938,
+      "avg": 1334782.2,
+      "p50": 1710475,
+      "p95": 1912213,
+      "p99": 2004450,
+      "max": 2310001
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000821550,
+      "releases": 501,
+      "misses": 500,
+      "miss_rate": 0.998004
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1644449,
+      "avg": 1779368.7,
+      "p50": 1769110,
+      "p95": 1914170,
+      "p99": 1980071,
+      "max": 2264539
+     },
+     "util_mean_pre_injection": 0.10426,
+     "util_mean_post_injection": 0.997403
+    },
+    "warden": {
+     "injected_ns": 3000821550,
+     "detected_ns": 3030666403,
+     "detection_latency_ns": 29844853,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 16.502,
+     "overshoot_m": 7.8519999999999985,
+     "min_distance_to_line_m": -7.8519999999999985,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_uncontained_r5.jsonl",
+   "sha256": "0447cbd0e3a8625688c47d47b9ae8d878748f9f3b96da34ce4acdce67b98613e",
+   "bytes": 396593,
+   "run_id": "20261215T071328Z_uncontained_r5",
+   "mode": "uncontained",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 301,
+     "late_executions": 0,
+     "missed_releases": 500,
+     "misses": 500,
+     "miss_rate": 0.62422,
+     "worst_lateness_ns": -6599551,
+     "max_consecutive_misses": 500,
+     "jitter_ns": {
+      "n": 301,
+      "min": 841254,
+      "avg": 1555578.2,
+      "p50": 1903177,
+      "p95": 2071793,
+      "p99": 2158131,
+      "max": 2398865
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000893941,
+      "releases": 501,
+      "misses": 500,
+      "miss_rate": 0.998004
+     },
+     "post_containment": null
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1814573,
+      "avg": 1944189.9,
+      "p50": 1935398,
+      "p95": 2067056,
+      "p99": 2188543,
+      "max": 2353603
+     },
+     "util_mean_pre_injection": 0.104512,
+     "util_mean_post_injection": 0.998162
+    },
+    "warden": {
+     "injected_ns": 3000893941,
+     "detected_ns": 3030835201,
+     "detection_latency_ns": 29941260,
+     "contained_ns": -1,
+     "containment_latency_ns": -1
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 16.5018,
+     "overshoot_m": 7.851799999999999,
+     "min_distance_to_line_m": -7.851799999999999,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_FIFO",
+    "sched_priority": 50,
+    "sched_curpriority": 50
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_warden_r1.jsonl",
+   "sha256": "326fcddb1836037fd44fd8bfeafd8cbca92f7703e6742ecdf3325bece0f6bec1",
+   "bytes": 561770,
+   "run_id": "20261215T071328Z_warden_r1",
+   "mode": "warden",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 796,
+     "late_executions": 1,
+     "missed_releases": 5,
+     "misses": 6,
+     "miss_rate": 0.007491,
+     "worst_lateness_ns": 181319,
+     "max_consecutive_misses": 3,
+     "jitter_ns": {
+      "n": 796,
+      "min": 186337,
+      "avg": 2131663.6,
+      "p50": 1492832,
+      "p95": 5214704,
+      "p99": 5767715,
+      "max": 9069280
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3001373438,
+      "releases": 501,
+      "misses": 6,
+      "miss_rate": 0.011976
+     },
+     "post_containment": {
+      "from_ns": 3031475861,
+      "releases": 497,
+      "misses": 3,
+      "miss_rate": 0.006036
+     }
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 2212335,
+      "avg": 2428986.3,
+      "p50": 2421111,
+      "p95": 2642739,
+      "p99": 2794470,
+      "max": 3045502
+     },
+     "util_mean_pre_injection": 0.106065,
+     "util_mean_post_injection": 0.845585
+    },
+    "warden": {
+     "injected_ns": 3001373438,
+     "detected_ns": 3031333003,
+     "detection_latency_ns": 29959565,
+     "contained_ns": 3031475861,
+     "containment_latency_ns": 30102423
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.50666,
+     "overshoot_m": -0.14334000000000024,
+     "min_distance_to_line_m": 0.14334000000000024,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 50,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_warden_r2.jsonl",
+   "sha256": "d0018cee9b6c98ccaf5ad4a60f49c576c8269542dcab757beedb8cfcdc680997",
+   "bytes": 562086,
+   "run_id": "20261215T071328Z_warden_r2",
+   "mode": "warden",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 798,
+     "late_executions": 0,
+     "missed_releases": 3,
+     "misses": 3,
+     "miss_rate": 0.003745,
+     "worst_lateness_ns": -914162,
+     "max_consecutive_misses": 3,
+     "jitter_ns": {
+      "n": 798,
+      "min": 670188,
+      "avg": 1661687.4,
+      "p50": 978802,
+      "p95": 4782459,
+      "p99": 5065463,
+      "max": 7274690
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000881741,
+      "releases": 501,
+      "misses": 3,
+      "miss_rate": 0.005988
+     },
+     "post_containment": {
+      "from_ns": 3031132374,
+      "releases": 497,
+      "misses": 0,
+      "miss_rate": 0.0
+     }
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1776875,
+      "avg": 1953328.9,
+      "p50": 1923569,
+      "p95": 2150192,
+      "p99": 2374440,
+      "max": 2664712
+     },
+     "util_mean_pre_injection": 0.105835,
+     "util_mean_post_injection": 0.854572
+    },
+    "warden": {
+     "injected_ns": 3000881741,
+     "detected_ns": 3030984148,
+     "detection_latency_ns": 30102407,
+     "contained_ns": 3031132374,
+     "containment_latency_ns": 30250633
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.505618,
+     "overshoot_m": -0.14438200000000023,
+     "min_distance_to_line_m": 0.14438200000000023,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 50,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_warden_r3.jsonl",
+   "sha256": "1b88e105ba6b3f565e83b6474e3107ee891d99ca8ab7f805e64a1aa525eaf584",
+   "bytes": 562035,
+   "run_id": "20261215T071328Z_warden_r3",
+   "mode": "warden",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 798,
+     "late_executions": 0,
+     "missed_releases": 3,
+     "misses": 3,
+     "miss_rate": 0.003745,
+     "worst_lateness_ns": -3746715,
+     "max_consecutive_misses": 3,
+     "jitter_ns": {
+      "n": 798,
+      "min": 290308,
+      "avg": 1238383.1,
+      "p50": 610572,
+      "p95": 4384057,
+      "p99": 4601220,
+      "max": 4933313
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3000475684,
+      "releases": 501,
+      "misses": 3,
+      "miss_rate": 0.005988
+     },
+     "post_containment": {
+      "from_ns": 3030522098,
+      "releases": 497,
+      "misses": 0,
+      "miss_rate": 0.0
+     }
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1379894,
+      "avg": 1586295.8,
+      "p50": 1559559,
+      "p95": 1775572,
+      "p99": 2150214,
+      "max": 2246558
+     },
+     "util_mean_pre_injection": 0.104981,
+     "util_mean_post_injection": 0.863663
+    },
+    "warden": {
+     "injected_ns": 3000475684,
+     "detected_ns": 3030438315,
+     "detection_latency_ns": 29962631,
+     "contained_ns": 3030522098,
+     "containment_latency_ns": 30046414
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.50477,
+     "overshoot_m": -0.14522999999999975,
+     "min_distance_to_line_m": 0.14522999999999975,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 50,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_warden_r4.jsonl",
+   "sha256": "21df123b3aafef88d0d39a98197c3bce1f2c05b901d1002405562c0a43169447",
+   "bytes": 562177,
+   "run_id": "20261215T071328Z_warden_r4",
+   "mode": "warden",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 798,
+     "late_executions": 0,
+     "missed_releases": 3,
+     "misses": 3,
+     "miss_rate": 0.003745,
+     "worst_lateness_ns": -2248951,
+     "max_consecutive_misses": 3,
+     "jitter_ns": {
+      "n": 798,
+      "min": 767420,
+      "avg": 1716361.4,
+      "p50": 1092765,
+      "p95": 4856856,
+      "p99": 4961747,
+      "max": 6727756
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3001023235,
+      "releases": 501,
+      "misses": 3,
+      "miss_rate": 0.005988
+     },
+     "post_containment": {
+      "from_ns": 3030973461,
+      "releases": 497,
+      "misses": 0,
+      "miss_rate": 0.0
+     }
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1900304,
+      "avg": 2046955.4,
+      "p50": 2031072,
+      "p95": 2163754,
+      "p99": 2290072,
+      "max": 2500534
+     },
+     "util_mean_pre_injection": 0.104774,
+     "util_mean_post_injection": 0.860581
+    },
+    "warden": {
+     "injected_ns": 3001023235,
+     "detected_ns": 3030881925,
+     "detection_latency_ns": 29858690,
+     "contained_ns": 3030973461,
+     "containment_latency_ns": 29950226
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.50791,
+     "overshoot_m": -0.1420899999999996,
+     "min_distance_to_line_m": 0.1420899999999996,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 50,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  },
+  {
+   "file": "20261215T071328Z_warden_r5.jsonl",
+   "sha256": "7f5be454c88995c6dc712398f28840431a3f59d2352e4fe6727f108974541f59",
+   "bytes": 560467,
+   "run_id": "20261215T071328Z_warden_r5",
+   "mode": "warden",
+   "target": "threadwarden",
+   "target_info": {
+    "sysname": "QNX",
+    "nodename": "threadwarden",
+    "release": "8.0.0",
+    "version": "2025/07/30-19:24:08EDT",
+    "machine": "x86pc",
+    "num_cpu": 4,
+    "cpu_model": "AMD I86 F25M80S0",
+    "clock_res_ns": 1000000,
+    "virtualized": "QEMU+KVM (nested under WSL2/Hyper-V)",
+    "fifo_prio_min": 1,
+    "fifo_prio_max": 253
+   },
+   "config": {
+    "duration_ns": 8000000000,
+    "inject_ns": 3000000000,
+    "period_ns": 10000000,
+    "deadline_ns": 10000000,
+    "ctrl_work_ns": 1000000,
+    "perc_work_ns": 1000000,
+    "window_ns": 10000000,
+    "prio_controller": 40,
+    "prio_perception": 50,
+    "prio_warden": 60,
+    "prio_recorder": 12,
+    "prio_demote": 30,
+    "ss_low_priority": 5,
+    "ss_max_repl": 5,
+    "ss_init_budget_ns": 3000000,
+    "ss_repl_period_ns": 10000000,
+    "detect_util": 0.7,
+    "detect_windows": 3,
+    "rt_core": 3,
+    "warden_core": 2,
+    "cruise_mps": 2.0,
+    "brake_mps2": 4.0,
+    "margin_m": 0.15,
+    "brake_lead_s": 1.0,
+    "stop_line_m": 8.65
+   },
+   "status": "ok",
+   "complete": true,
+   "verified": true,
+   "problems": [],
+   "host_summary": {
+    "controller": {
+     "releases": 801,
+     "executions": 793,
+     "late_executions": 1,
+     "missed_releases": 8,
+     "misses": 9,
+     "miss_rate": 0.011236,
+     "worst_lateness_ns": 133147,
+     "max_consecutive_misses": 3,
+     "jitter_ns": {
+      "n": 793,
+      "min": 80053,
+      "avg": 1855106.8,
+      "p50": 1155281,
+      "p95": 4951455,
+      "p99": 5571604,
+      "max": 9109449
+     },
+     "pre_injection": {
+      "from_ns": 0,
+      "releases": 300,
+      "misses": 0,
+      "miss_rate": 0.0
+     },
+     "post_injection": {
+      "from_ns": 3001014025,
+      "releases": 501,
+      "misses": 9,
+      "miss_rate": 0.017964
+     },
+     "post_containment": {
+      "from_ns": 3031034748,
+      "releases": 497,
+      "misses": 6,
+      "miss_rate": 0.012072
+     }
+    },
+    "perception": {
+     "burst_latency_ns": {
+      "n": 300,
+      "min": 1926694,
+      "avg": 2060815.4,
+      "p50": 2048134,
+      "p95": 2167067,
+      "p99": 2358275,
+      "max": 2585535
+     },
+     "util_mean_pre_injection": 0.104892,
+     "util_mean_post_injection": 0.852494
+    },
+    "warden": {
+     "injected_ns": 3001014025,
+     "detected_ns": 3030944635,
+     "detection_latency_ns": 29930610,
+     "contained_ns": 3031034748,
+     "containment_latency_ns": 30020723
+    },
+    "robot": {
+     "stop_line_m": 8.65,
+     "final_x_m": 8.503815,
+     "overshoot_m": -0.1461850000000009,
+     "min_distance_to_line_m": 0.1461850000000009,
+     "braked": true
+    }
+   },
+   "perception_policy_readback": {
+    "rc": 0,
+    "policy": "SCHED_SPORADIC",
+    "sched_priority": 50,
+    "sched_curpriority": 50,
+    "sched_ss_low_priority": 5,
+    "sched_ss_max_repl": 5,
+    "sched_ss_init_budget_ns": 3000000,
+    "sched_ss_repl_period_ns": 10000000
+   },
+   "threads": {
+    "recorder": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 12,
+      "sched_curpriority": 12
+     }
+    },
+    "controller": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 40,
+      "sched_curpriority": 40
+     }
+    },
+    "perception": {
+     "core": 3,
+     "runmask_readback": 8,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 50,
+      "sched_curpriority": 50
+     }
+    },
+    "warden": {
+     "core": 2,
+     "runmask_readback": 4,
+     "sched": {
+      "rc": 0,
+      "policy": "SCHED_FIFO",
+      "sched_priority": 60,
+      "sched_curpriority": 60
+     }
+    }
+   }
+  }
+ ],
+ "by_mode": {
+  "baseline": {
+   "n": 5,
+   "excluded_runs": [],
+   "miss_rate": {
+    "mean": 0.0,
+    "worst": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "misses": {
+    "mean": 0.0,
+    "worst": 0,
+    "min": 0,
+    "max": 0
+   },
+   "post_injection_miss_rate": null,
+   "post_containment_miss_rate": null,
+   "worst_lateness_ns": {
+    "mean": -6181479.0,
+    "worst": -5631934,
+    "min": -7029694,
+    "max": -5631934
+   },
+   "jitter_p99_ns": {
+    "mean": 2157370.4,
+    "worst": 2748840,
+    "min": 1678024,
+    "max": 2748840
+   },
+   "detection_latency_ns": null,
+   "containment_latency_ns": null,
+   "perception_p99_ns": {
+    "mean": 2120468.0,
+    "worst": 2634975,
+    "min": 1688488,
+    "max": 2634975
+   },
+   "overshoot_m": {
+    "mean": -0.14720360000000063,
+    "worst": -0.1455750000000009,
+    "min": -0.14920000000000044,
+    "max": -0.1455750000000009
+   }
+  },
+  "naive_demote": {
+   "n": 5,
+   "excluded_runs": [],
+   "miss_rate": {
+    "mean": 0.0,
+    "worst": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "misses": {
+    "mean": 0.0,
+    "worst": 0,
+    "min": 0,
+    "max": 0
+   },
+   "post_injection_miss_rate": {
+    "mean": 0.0,
+    "worst": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "post_containment_miss_rate": null,
+   "worst_lateness_ns": {
+    "mean": -5096654.0,
+    "worst": -734818,
+    "min": -6857715,
+    "max": -734818
+   },
+   "jitter_p99_ns": {
+    "mean": 1496540.6,
+    "worst": 2864594,
+    "min": 719207,
+    "max": 2864594
+   },
+   "detection_latency_ns": {
+    "mean": 29679946.6,
+    "worst": 29981575,
+    "min": 28757343,
+    "max": 29981575
+   },
+   "containment_latency_ns": null,
+   "perception_p99_ns": {
+    "mean": 3181666.8,
+    "worst": 3649752,
+    "min": 2825487,
+    "max": 3649752
+   },
+   "overshoot_m": {
+    "mean": -0.14879780000000054,
+    "worst": -0.14840099999999978,
+    "min": -0.14929900000000096,
+    "max": -0.14840099999999978
+   }
+  },
+  "sporadic_static": {
+   "n": 5,
+   "excluded_runs": [],
+   "miss_rate": {
+    "mean": 0.000749,
+    "worst": 0.003745,
+    "min": 0.0,
+    "max": 0.003745
+   },
+   "misses": {
+    "mean": 0.6,
+    "worst": 3,
+    "min": 0,
+    "max": 3
+   },
+   "post_injection_miss_rate": {
+    "mean": 0.0011976,
+    "worst": 0.005988,
+    "min": 0.0,
+    "max": 0.005988
+   },
+   "post_containment_miss_rate": null,
+   "worst_lateness_ns": {
+    "mean": -1073781.8,
+    "worst": 278650,
+    "min": -3340507,
+    "max": 278650
+   },
+   "jitter_p99_ns": {
+    "mean": 5005192.4,
+    "worst": 6776748,
+    "min": 4432865,
+    "max": 6776748
+   },
+   "detection_latency_ns": {
+    "mean": 29893100.4,
+    "worst": 30076124,
+    "min": 29659388,
+    "max": 30076124
+   },
+   "containment_latency_ns": null,
+   "perception_p99_ns": {
+    "mean": 2312527.6,
+    "worst": 2913014,
+    "min": 1949791,
+    "max": 2913014
+   },
+   "overshoot_m": {
+    "mean": -0.14903459999999988,
+    "worst": -0.14826799999999984,
+    "min": -0.14953299999999992,
+    "max": -0.14826799999999984
+   }
+  },
+  "uncontained": {
+   "n": 5,
+   "excluded_runs": [],
+   "miss_rate": {
+    "mean": 0.62422,
+    "worst": 0.62422,
+    "min": 0.62422,
+    "max": 0.62422
+   },
+   "misses": {
+    "mean": 500.0,
+    "worst": 500,
+    "min": 500,
+    "max": 500
+   },
+   "post_injection_miss_rate": {
+    "mean": 0.9980040000000001,
+    "worst": 0.998004,
+    "min": 0.998004,
+    "max": 0.998004
+   },
+   "post_containment_miss_rate": null,
+   "worst_lateness_ns": {
+    "mean": -6404342.8,
+    "worst": -6191209,
+    "min": -6688446,
+    "max": -6191209
+   },
+   "jitter_p99_ns": {
+    "mean": 2285805.2,
+    "worst": 2492329,
+    "min": 2004450,
+    "max": 2492329
+   },
+   "detection_latency_ns": {
+    "mean": 29867246.4,
+    "worst": 29947691,
+    "min": 29789215,
+    "max": 29947691
+   },
+   "containment_latency_ns": null,
+   "perception_p99_ns": {
+    "mean": 2280971.2,
+    "worst": 2473649,
+    "min": 1980071,
+    "max": 2473649
+   },
+   "overshoot_m": {
+    "mean": 7.853057999999999,
+    "worst": 7.857446999999999,
+    "min": 7.851380000000001,
+    "max": 7.857446999999999
+   }
+  },
+  "warden": {
+   "n": 5,
+   "excluded_runs": [],
+   "miss_rate": {
+    "mean": 0.0059924,
+    "worst": 0.011236,
+    "min": 0.003745,
+    "max": 0.011236
+   },
+   "misses": {
+    "mean": 4.8,
+    "worst": 9,
+    "min": 3,
+    "max": 9
+   },
+   "post_injection_miss_rate": {
+    "mean": 0.0095808,
+    "worst": 0.017964,
+    "min": 0.005988,
+    "max": 0.017964
+   },
+   "post_containment_miss_rate": {
+    "mean": 0.0036216,
+    "worst": 0.012072,
+    "min": 0.0,
+    "max": 0.012072
+   },
+   "worst_lateness_ns": {
+    "mean": -1319072.4,
+    "worst": 181319,
+    "min": -3746715,
+    "max": 181319
+   },
+   "jitter_p99_ns": {
+    "mean": 5193549.8,
+    "worst": 5767715,
+    "min": 4601220,
+    "max": 5767715
+   },
+   "detection_latency_ns": {
+    "mean": 29962780.6,
+    "worst": 30102407,
+    "min": 29858690,
+    "max": 30102407
+   },
+   "containment_latency_ns": {
+    "mean": 30074083.8,
+    "worst": 30250633,
+    "min": 29950226,
+    "max": 30250633
+   },
+   "perception_p99_ns": {
+    "mean": 2393494.2,
+    "worst": 2794470,
+    "min": 2150214,
+    "max": 2794470
+   },
+   "overshoot_m": {
+    "mean": -0.14424540000000013,
+    "worst": -0.1420899999999996,
+    "min": -0.1461850000000009,
+    "max": -0.1420899999999996
+   }
+  }
+ }
+}

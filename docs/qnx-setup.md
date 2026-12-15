@@ -6,7 +6,7 @@ Everything below was observed with a command, not assumed.
 
 **Windows SDP 8.0 host (build) + QEMU with KVM inside WSL2 (target).**
 
-- The SDP was installed with the Windows QNX Software Center (`qnx-setup-2.0.4-202501021438-win.exe`) into `C:\Users\coled\qnx800`.
+- The SDP was installed with the Windows QNX Software Center (`qnx-setup-2.0.4-202501021438-win.exe`) into `C:\Users\<you>\qnx800`.
 - VirtualBox was tried first and rejected: with WSL2 on, Hyper-V owns AMD-V, so VirtualBox falls back to the Hyper-V NEM backend (`VBox.log`: `HM: HMR3Init: Attempting fall back to NEM: AMD-V is not available`). The QNX guest stalled at `QNX v1.2d Boot Loader: qnx_sdp.ifs ...`.
 - `mkqnximage --type=qemu` builds fine on Windows. The image is booted from WSL by `scripts/run_qemu.sh`, which copies the arguments of `mkqnximage/qemu/runimage` but swaps the host bridge for QEMU user networking with `hostfwd tcp::2222-:22`. KVM is used (`accel: KVM`), so virtualization label = **QEMU+KVM (nested under WSL2/Hyper-V)**.
 
@@ -15,18 +15,18 @@ Everything below was observed with a command, not assumed.
 | Item | Observed |
 |---|---|
 | Host OS | Windows 11, AMD Ryzen 7 7730U, 16 logical CPUs, 15.4 GB RAM |
-| WSL2 | Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, `/dev/kvm` present, user `ace` in group `kvm` |
-| QEMU | `QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)` (installed with Ace's OK) |
-| SDP env | `C:\Users\coled\qnx800\qnxsdp-env.bat`, wrapped by `scripts\qnx.cmd` |
+| WSL2 | Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, `/dev/kvm` present, user in group `kvm` |
+| QEMU | `QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)` (apt package `qemu-system-x86`) |
+| SDP env | `C:\Users\<you>\qnx800\qnxsdp-env.bat`, wrapped by `scripts\qnx.cmd` |
 | qcc | `qcc -V`: gcc 12.2.0, targets `gcc_ntox86_64` (default), `gcc_ntoaarch64le` and C++ variants |
-| mkqnximage | `C:\Users\coled\qnx800\host\common\bin\mkqnximage` |
+| mkqnximage | `C:\Users\<you>\qnx800\host\common\bin\mkqnximage` |
 
 ## Target
 
-Built in `C:\Users\coled\qnxvm\tw_qemu` with:
+Built in `C:\Users\<you>\qnxvm\tw_qemu` with:
 
 ```
-scripts\qnx.cmd mkqnximage --type=qemu --cpu=4 --ram=1G --hostname=threadwarden --ssh-ident=C:/Users/coled/qnxvm/tw_ed25519.pub --sshd-pregen=yes --noprompt
+scripts\qnx.cmd mkqnximage --type=qemu --cpu=4 --ram=1G --hostname=threadwarden --ssh-ident=C:/Users/<you>/qnxvm/tw_ed25519.pub --sshd-pregen=yes --noprompt
 ```
 
 `ssh qnx "uname -a; pidin info"`:
@@ -55,7 +55,7 @@ num_cpu=4 clock_res_ns=1000000
 
 Clock resolution is 1 ms, matching the spec's note that timers are tick-aligned to 1 ms.
 
-## Headers (step 6), from `C:\Users\coled\qnx800\target\qnx\usr\include`
+## Headers (step 6), from `C:\Users\<you>\qnx800\target\qnx\usr\include`
 
 ```
 sched.h:56:          #define SCHED_SPORADIC  4

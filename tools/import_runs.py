@@ -244,8 +244,9 @@ def import_file(p: Path) -> dict:
                target_info=first["target_info"], config=first["config"])
     try:
         host = analyze(events)
-    except SchemaError as e:
-        rec.update(status="invalid", complete=False, verified=False, problems=[str(e)])
+    except (SchemaError, KeyError) as e:
+        msg = f"missing field {e}" if isinstance(e, KeyError) else str(e)
+        rec.update(status="invalid", complete=False, verified=False, problems=[msg])
         return rec
     complete = last["event"] == "run_completed" and last["complete"] and not last.get("logs_overflow", False)
     problems = []
@@ -302,7 +303,7 @@ def main(argv: list[str]) -> int:
         return 2
     runs = [import_file(p) for p in files]
     index = {"schema_version": SCHEMA_VERSION, "runs": runs, "by_mode": aggregate(runs)}
-    (runs_dir / "index.json").write_text(json.dumps(index, indent=1))
+    (runs_dir / "index.json").write_text(json.dumps(index, indent=1), newline="\n")
     for r in runs:
         flag = "OK " if r.get("verified") else r.get("status", "?").upper()
         print(f"{flag:10} {r['run_id']:45} {r.get('mode', '-'):16} {'; '.join(r.get('problems', []))[:150]}")
