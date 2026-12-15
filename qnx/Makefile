@@ -10,6 +10,7 @@ OUT     = ../build/threadwarden
 all: $(OUT)
 
 $(OUT): $(SRCS) include/threadwarden.h
+	mkdir -p ../build
 	$(CC) $(CFLAGS) -o $@ $(SRCS) $(LDLIBS)
 
 clean:

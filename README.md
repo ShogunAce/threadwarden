@@ -4,7 +4,7 @@
 
 Detect the runaway. Let the kernel contain it. Prove the deadline held.
 
-- Live dashboard: `https://<github-user>.github.io/threadwarden/` (link added at publish time)
+- Live dashboard: https://shogunace.github.io/threadwarden/
 - Demo video: (link added at submission)
 - Codelab: [docs/codelab.md](docs/codelab.md)
 

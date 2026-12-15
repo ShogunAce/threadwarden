@@ -45,7 +45,7 @@ Virtualized timing (relative comparisons only), a simulated robot, one scenario,
 
 ## Links
 
-- Repo: (to add)
-- Live dashboard: (to add)
-- Codelab: docs/codelab.md
+- Repo: https://github.com/ShogunAce/threadwarden
+- Live dashboard: https://shogunace.github.io/threadwarden/
+- Codelab: https://github.com/ShogunAce/threadwarden/blob/main/docs/codelab.md
 - Video: (to add)
